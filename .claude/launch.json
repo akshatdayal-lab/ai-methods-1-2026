@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "chroma-library",
+      "runtimeExecutable": "C:/Users/dell/hackathon-team8-chroma/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "C:/Users/dell/hackathon-team8-chroma/01_autoencoder/data"],
+      "port": 8765
+    }
+  ]
+}
