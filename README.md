@@ -41,6 +41,9 @@ ai-methods-1-2026/
 ├── hackathon/
 │   ├── docs/                  # hackathon notebooks, DATASETS.md, model_app/, cloudflare_app/, data/
 │   └── submissions/           # team submissions (submodules)
+├── grasshopper_hackathon/
+│   ├── docs/                  # Grasshopper hackathon materials
+│   └── submissions/           # team submissions (submodules)
 ├── readme_resources/          # images used in this README
 ├── .gitignore                 # files git must NOT track (venv, data, documents...)
 ├── .gitmodules                # list of linked submission repositories
