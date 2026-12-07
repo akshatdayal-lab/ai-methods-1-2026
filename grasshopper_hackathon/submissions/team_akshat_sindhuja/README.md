@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Team** | Akshat Dayal, Sindhuja Davuluri |
-| **Tool** | _name to be decided_ |
+| **Tool** | **Termite**: live area check against the brief (Quota) and escape distance check (Scurry). See [`tool/`](tool/README.md) |
 | **Platform** | Rhino / Grasshopper |
 | **Tool repository** | _link once created_ |
 | **Presentation** | _link_ |
@@ -12,19 +12,22 @@
 
 ## Objectives and goals
 
-_What design problem the tool solves, and for whom (our own studio workflow, or other users in the field)._
+Keep two office checks live while designing, instead of redoing them by hand before each deadline:
+
+- **Quota:** do the rooms match the client's brief (areas and counts)?
+- **Scurry:** can everyone reach an exit within the travel distance limit?
 
 ## System architecture
 
-_Inputs → Grasshopper components / scripts → outputs in Rhino. Add a diagram._
+See [How it works](tool/README.md#how-it-works-system-architecture).
 
 ## How to use
 
-_Requirements (Rhino version, plugins), how to open the definition, the inputs to set, what you get._
+Rhino 7 or 8, no plugins. See [Set up the Grasshopper definition](tool/README.md#set-up-the-grasshopper-definition).
 
 ## Limits
 
-_Where the tool does not work, or what it does not cover yet._
+See [Limits](tool/README.md#limits).
 
 ## Deliverables
 

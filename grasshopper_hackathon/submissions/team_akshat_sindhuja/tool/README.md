@@ -1,0 +1,128 @@
+# Termite
+
+Two live checks for architects working in Rhino / Grasshopper. Draw the rooms once, and the checks follow every change in the model:
+
+| Component | What the designer gives it | What comes back | Why it earns a component |
+|---|---|---|---|
+| **Survey** | Room outlines on `ROOM::<Type>` layers, `DOOR` and `EXIT` points | Rooms, types, names, floors, doors and exits, read straight from the layers | One shared reader: draw on layers, never "Set multiple curves" again |
+| **Quota** | The rooms, plus the client's brief (`brief.csv`) | Every room coloured OK / UNDER / OVER, missing room types, area per floor, an Excel-ready report | Area schedules live in Excel and drift away from the model. Quota keeps them in sync, live |
+| **Scurry** | The rooms, doors, exits and a travel distance limit | A heatmap of walking distance to the nearest exit, the escape route from each room's worst point, rooms over the limit flagged | Escape distances are checked by hand, late. Scurry checks them while you draw |
+
+![Preview of Quota and Scurry on the test office](preview/test_office_preview.png)
+
+*The preview above was made outside Rhino, from the same code, to check the logic.*
+
+---
+
+## Folder
+
+```
+tool/
+├── grasshopper/
+│   ├── survey.py      # reads the Rhino model by layer (shared)
+│   ├── quota.py       # area check against the brief
+│   └── scurry.py      # escape distance check
+├── rhino/
+│   └── generate_test_model.py   # draws a 2-floor test office
+├── data/
+│   └── brief.csv      # the client's brief: room_type, count, target_area_m2, tolerance_pct
+├── tests/
+│   └── test_tools.py  # tests of the logic, outside Rhino
+└── preview/           # images for the README and slides
+```
+
+---
+
+## How to draw a model for Termite
+
+| Layer | What goes on it |
+|---|---|
+| `ROOM::Office`, `ROOM::Meeting`, ... | One **closed, flat curve** per room. The sublayer name is the room type and must match `room_type` in the brief. The object name (Properties panel) is the room name. |
+| `DOOR` | A **point** where you can walk from one room into the next, on the shared wall |
+| `EXIT` | A **point** where people leave the floor: the street door, or inside a protected stair |
+
+Rooms on different floors are told apart by their height (Z). Units can be metres or millimetres: Survey reads the model units.
+
+**Quick start:** run `rhino/generate_test_model.py` in Rhino (Rhino 8: `ScriptEditor`, then open and run the file. Rhino 7: `_RunPythonScript`). It draws the test office above.
+
+---
+
+## Set up the Grasshopper definition
+
+Make three script components: Rhino 8: **Maths > Script > Python 3 Script**. Rhino 7: **Maths > Script > GhPython Script**. Paste a file into each, then add the inputs and outputs below (zoom in on the component to get the + / − buttons; right-click an input to set its **access** and **type hint**).
+
+⚠️ **The two settings that matter:** every input marked *List* must be set to **List Access**, and the geometry inputs need the **type hint** shown (`Curve`, `Point3d`). Otherwise the component runs once per room, or receives IDs instead of geometry.
+
+### Survey (`survey.py`)
+
+| Inputs (all optional) | Outputs |
+|---|---|
+| `refresh`, `room_layer`, `door_layer`, `exit_layer` | `rooms`, `room_types`, `room_names`, `room_floors`, `doors`, `exits`, `unit_scale`, `log` |
+
+**Live updates:** Survey reads the Rhino document, but Grasshopper does not know when you edit Rhino objects. Add a **Timer** (Params > Util > Timer), set it to 500 ms, and drag its wire onto Survey. Now every change in Rhino shows up within half a second.
+
+### Quota (`quota.py`)
+
+| Input | Access / type hint | Connect to |
+|---|---|---|
+| `rooms` | List / Curve | Survey `rooms` |
+| `room_types`, `room_names`, `room_floors` | List | Survey |
+| `unit_scale` | Item / float | Survey |
+| `brief_path` | Item / str | a **File Path** param pointing to `data/brief.csv` |
+| `default_tol` | Item / float | optional, default 10 % |
+| `export` | Item / bool | a **Button**: writes the report |
+| `report_path` | Item / str | optional, default `area_report.csv` next to the `.gh` file |
+
+Outputs: `fills`, `colours`, `label_pts`, `labels`, `room_report`, `type_report`, `summary`, `log`.
+
+Display: **Custom Preview** (Display > Preview) with `fills` → Geometry and `colours` → Material. **Text Tag 3D** (Display > Dimensions) with `label_pts` → Location, `labels` → Text, size about 0.3. **Panels** for `summary`, `type_report`, `room_report`.
+
+### Scurry (`scurry.py`)
+
+| Input | Access / type hint | Connect to |
+|---|---|---|
+| `rooms` | List / Curve | Survey `rooms` |
+| `room_names`, `room_floors` | List | Survey |
+| `doors`, `exits` | List / Point3d | Survey |
+| `unit_scale` | Item / float | Survey |
+| `max_distance` | Item / float | a Number Slider, metres (default 25) |
+| `cell` | Item / float | optional, grid size in metres (default 0.5) |
+| `door_radius` | Item / float | optional, metres (default 0.6) |
+
+Outputs: `heatmap`, `routes`, `label_pts`, `labels`, `colours`, `report`, `log`.
+
+Display: `heatmap` shows its own colours (use a Shaded viewport). Show `routes` with a Custom Preview in a strong colour, and the labels with Text Tag 3D.
+
+---
+
+## How it works (system architecture)
+
+```
+Rhino model (layers)                       brief.csv
+  ROOM::<Type>, DOOR, EXIT                      │
+        │                                       │
+        ▼                                       ▼
+    SURVEY ── rooms, types, floors ──────►  QUOTA ──► coloured rooms, labels, report panels, area_report.csv
+        │
+        └── rooms, doors, exits ─────────►  SCURRY ──► distance heatmap, escape routes, flagged rooms
+```
+
+- **Quota** measures each outline (`AreaMassProperties`), converts to m², matches the room type to the brief (case does not matter) and compares the area with the target ± tolerance. Then it counts rooms per type against the brief.
+- **Scurry** turns each floor into a grid of cells. A cell belongs to the room it is in. You can walk freely inside a room, but you can cross into another room only near a `DOOR` point: room outlines act as walls. **Dijkstra's shortest-path algorithm** spreads out from all `EXIT` points at once and gives every cell its walking distance to the nearest exit. The furthest cell of each room is its worst point, and its route is traced back to the exit.
+
+## Limits
+
+- Rooms must be **closed, flat curves** on the right layers. A wrong layer name means a wrong room type.
+- Scurry walks on a grid in 8 directions: distances can be a few percent longer than the true shortest route. Cell centres are half a cell away from walls.
+- Room outlines are the walls. Furniture, columns and internal partitions without their own outline are ignored.
+- Each floor is checked on its own: stairs count as exits, travel down the stair is not measured.
+- One distance limit for the whole model. Real fire codes vary with use, sprinklers, and one-way vs two-way escape (for example 18 m vs 45 m for offices in England). **This is a design aid, not a fire engineering check.**
+- The brief compares areas per room type. It does not check adjacencies, daylight or shapes.
+
+## Run the tests (outside Rhino)
+
+From the `tool/` folder:
+
+```bash
+python -m unittest discover -s tests -v
+```
