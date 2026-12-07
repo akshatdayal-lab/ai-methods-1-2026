@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <title>Mapa de prototipo – flujo de interacción</title>
+  <rect id="frame-bg" x="0" y="0" width="1440" height="900" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1440" height="6" fill="#A6192E"/>
+  <text x="120" y="80" font-family="Inter" font-size="36" font-weight="700" fill="#101828">Mapa del prototipo</text>
+  <text x="120" y="114" font-family="Inter" font-size="16" font-weight="400" fill="#475467">Recorrido principal (azul) y estado alternativo sin citas (naranja). Inicio del flujo: 01 Inicio.</text>
+  <g id="pantalla/01">
+    <rect x="120" y="200" width="240" height="150" rx="12" fill="#F5F7FA" stroke="#1F4E8C" stroke-width="2"/>
+    <rect x="120" y="200" width="240" height="28" rx="12" fill="#1F4E8C"/>
+    <rect x="120" y="216" width="240" height="12" fill="#1F4E8C"/>
+    <text x="136" y="220" font-family="Inter" font-size="14" font-weight="600" fill="#FFFFFF">01 Inicio</text>
+    <rect x="136" y="248" width="208" height="12" rx="6" fill="#EAECF0"/>
+    <rect x="136" y="274" width="168" height="12" rx="6" fill="#EAECF0"/>
+    <rect x="136" y="300" width="128" height="12" rx="6" fill="#EAECF0"/>
+  </g>
+  <g id="pantalla/02">
+    <rect x="440" y="200" width="240" height="150" rx="12" fill="#F5F7FA" stroke="#1F4E8C" stroke-width="2"/>
+    <rect x="440" y="200" width="240" height="28" rx="12" fill="#1F4E8C"/>
+    <rect x="440" y="216" width="240" height="12" fill="#1F4E8C"/>
+    <text x="456" y="220" font-family="Inter" font-size="14" font-weight="600" fill="#FFFFFF">02 Resultados</text>
+    <rect x="456" y="248" width="208" height="12" rx="6" fill="#EAECF0"/>
+    <rect x="456" y="274" width="168" height="12" rx="6" fill="#EAECF0"/>
+    <rect x="456" y="300" width="128" height="12" rx="6" fill="#EAECF0"/>
+  </g>
+  <g id="pantalla/03">
+    <rect x="760" y="200" width="240" height="150" rx="12" fill="#F5F7FA" stroke="#1F4E8C" stroke-width="2"/>
+    <rect x="760" y="200" width="240" height="28" rx="12" fill="#1F4E8C"/>
+    <rect x="760" y="216" width="240" height="12" fill="#1F4E8C"/>
+    <text x="776" y="220" font-family="Inter" font-size="14" font-weight="600" fill="#FFFFFF">03 Tus datos</text>
+    <rect x="776" y="248" width="208" height="12" rx="6" fill="#EAECF0"/>
+    <rect x="776" y="274" width="168" height="12" rx="6" fill="#EAECF0"/>
+    <rect x="776" y="300" width="128" height="12" rx="6" fill="#EAECF0"/>
+  </g>
+  <g id="pantalla/04">
+    <rect x="1080" y="200" width="240" height="150" rx="12" fill="#F5F7FA" stroke="#1F4E8C" stroke-width="2"/>
+    <rect x="1080" y="200" width="240" height="28" rx="12" fill="#1F4E8C"/>
+    <rect x="1080" y="216" width="240" height="12" fill="#1F4E8C"/>
+    <text x="1096" y="220" font-family="Inter" font-size="14" font-weight="600" fill="#FFFFFF">04 Fecha y hora</text>
+    <rect x="1096" y="248" width="208" height="12" rx="6" fill="#EAECF0"/>
+    <rect x="1096" y="274" width="168" height="12" rx="6" fill="#EAECF0"/>
+    <rect x="1096" y="300" width="128" height="12" rx="6" fill="#EAECF0"/>
+  </g>
+  <g id="pantalla/04b">
+    <rect x="1080" y="560" width="240" height="150" rx="12" fill="#F5F7FA" stroke="#B54708" stroke-width="2"/>
+    <rect x="1080" y="560" width="240" height="28" rx="12" fill="#B54708"/>
+    <rect x="1080" y="576" width="240" height="12" fill="#B54708"/>
+    <text x="1096" y="580" font-family="Inter" font-size="14" font-weight="600" fill="#FFFFFF">04b Sin citas</text>
+    <rect x="1096" y="608" width="208" height="12" rx="6" fill="#EAECF0"/>
+    <rect x="1096" y="634" width="168" height="12" rx="6" fill="#EAECF0"/>
+    <rect x="1096" y="660" width="128" height="12" rx="6" fill="#EAECF0"/>
+  </g>
+  <g id="pantalla/05">
+    <rect x="760" y="560" width="240" height="150" rx="12" fill="#F5F7FA" stroke="#1F4E8C" stroke-width="2"/>
+    <rect x="760" y="560" width="240" height="28" rx="12" fill="#1F4E8C"/>
+    <rect x="760" y="576" width="240" height="12" fill="#1F4E8C"/>
+    <text x="776" y="580" font-family="Inter" font-size="14" font-weight="600" fill="#FFFFFF">05 Confirmación</text>
+    <rect x="776" y="608" width="208" height="12" rx="6" fill="#EAECF0"/>
+    <rect x="776" y="634" width="168" height="12" rx="6" fill="#EAECF0"/>
+    <rect x="776" y="660" width="128" height="12" rx="6" fill="#EAECF0"/>
+  </g>
+  <circle cx="96" cy="275" r="10" fill="#067647"/>
+  <text x="70" y="252" font-family="Inter" font-size="12" font-weight="600" fill="#067647">Inicio</text>
+  <g id="flecha/01-02">
+    <line x1="360" y1="250" x2="440" y2="250" stroke="#1F4E8C" stroke-width="2.5"/>
+    <path d="M440 250 L429.195 255.22 L429.195 244.78Z" fill="#1F4E8C"/>
+    <rect x="353.242" y="165" width="93.5156" height="26" rx="13" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="1"/>
+    <text x="361.242" y="182.7" font-family="Inter" font-size="13" font-weight="600" fill="#1F4E8C">Buscar citas</text>
+  </g>
+  <g id="flecha/02-03">
+    <line x1="680" y1="250" x2="760" y2="250" stroke="#1F4E8C" stroke-width="2.5"/>
+    <path d="M760 250 L749.195 255.22 L749.195 244.78Z" fill="#1F4E8C"/>
+    <rect x="681.008" y="165" width="77.9844" height="26" rx="13" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="1"/>
+    <text x="689.008" y="182.7" font-family="Inter" font-size="13" font-weight="600" fill="#1F4E8C">Continuar</text>
+  </g>
+  <g id="flecha/03-04">
+    <line x1="1000" y1="250" x2="1080" y2="250" stroke="#1F4E8C" stroke-width="2.5"/>
+    <path d="M1080 250 L1069.19 255.22 L1069.19 244.78Z" fill="#1F4E8C"/>
+    <rect x="1001.01" y="165" width="77.9844" height="26" rx="13" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="1"/>
+    <text x="1009.01" y="182.7" font-family="Inter" font-size="13" font-weight="600" fill="#1F4E8C">Continuar</text>
+  </g>
+  <g id="flecha/04-04b">
+    <line x1="1200" y1="350" x2="1200" y2="560" stroke="#B54708" stroke-width="2.5"/>
+    <path d="M1200 560 L1194.78 549.195 L1205.22 549.195Z" fill="#B54708"/>
+    <rect x="1069.88" y="427" width="116.234" height="26" rx="13" fill="#FFFFFF" stroke="#B54708" stroke-width="1"/>
+    <text x="1077.88" y="444.7" font-family="Inter" font-size="13" font-weight="600" fill="#B54708">Oficina sin citas</text>
+  </g>
+  <g id="flecha/04b-04">
+    <line x1="1230" y1="560" x2="1230" y2="350" stroke="#B54708" stroke-width="2.5"/>
+    <path d="M1230 350 L1235.22 360.805 L1224.78 360.805Z" fill="#B54708"/>
+    <rect x="1233.04" y="487" width="113.922" height="26" rx="13" fill="#FFFFFF" stroke="#B54708" stroke-width="1"/>
+    <text x="1241.04" y="504.7" font-family="Inter" font-size="13" font-weight="600" fill="#B54708">Ver esta oficina</text>
+  </g>
+  <g id="flecha/04-05">
+    <line x1="1080" y1="330" x2="1000" y2="600" stroke="#1F4E8C" stroke-width="2.5"/>
+    <path d="M1000 600 L998.065 588.157 L1008.07 591.123Z" fill="#1F4E8C"/>
+    <rect x="957.008" y="457" width="105.984" height="26" rx="13" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="1"/>
+    <text x="965.008" y="474.7" font-family="Inter" font-size="13" font-weight="600" fill="#1F4E8C">Confirmar cita</text>
+  </g>
+  <g id="flecha/05-01">
+    <line x1="760" y1="650" x2="240" y2="350" stroke="#1F4E8C" stroke-width="2.5"/>
+    <path d="M240 350 L251.968 350.879 L246.751 359.921Z" fill="#1F4E8C"/>
+    <rect x="416.258" y="507" width="107.484" height="26" rx="13" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="1"/>
+    <text x="424.258" y="524.7" font-family="Inter" font-size="13" font-weight="600" fill="#1F4E8C">Volver al inicio</text>
+  </g>
+  <g id="flecha/02-01">
+    <line x1="440" y1="300" x2="360" y2="300" stroke="#1F4E8C" stroke-width="2.5"/>
+    <path d="M360 300 L370.805 294.78 L370.805 305.22Z" fill="#1F4E8C"/>
+    <rect x="349.586" y="365" width="100.828" height="26" rx="13" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="1"/>
+    <text x="357.586" y="382.7" font-family="Inter" font-size="13" font-weight="600" fill="#1F4E8C">Inicio (migas)</text>
+  </g>
+  <g id="flecha/03-02">
+    <line x1="760" y1="300" x2="680" y2="300" stroke="#1F4E8C" stroke-width="2.5"/>
+    <path d="M680 300 L690.805 294.78 L690.805 305.22Z" fill="#1F4E8C"/>
+    <rect x="691.812" y="365" width="56.375" height="26" rx="13" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="1"/>
+    <text x="699.812" y="382.7" font-family="Inter" font-size="13" font-weight="600" fill="#1F4E8C">Volver</text>
+  </g>
+  <g id="flecha/04-03">
+    <line x1="1080" y1="300" x2="1000" y2="300" stroke="#1F4E8C" stroke-width="2.5"/>
+    <path d="M1000 300 L1010.81 294.78 L1010.81 305.22Z" fill="#1F4E8C"/>
+    <rect x="1011.81" y="365" width="56.375" height="26" rx="13" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="1"/>
+    <text x="1019.81" y="382.7" font-family="Inter" font-size="13" font-weight="600" fill="#1F4E8C">Volver</text>
+  </g>
+  <g id="leyenda">
+    <text x="120" y="800" font-family="Inter" font-size="14" font-weight="400" fill="#475467">Todas las pantallas: el logo y «Pedir cita» del menú llevan a 01 Inicio. Transición recomendada: Smart animate / Dissolve 250 ms.</text>
+  </g>
+</svg>

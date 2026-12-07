@@ -1,0 +1,396 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1472" viewBox="0 0 1440 1472" fill="none">
+  <title>04 Fecha y hora</title>
+  <rect id="frame-bg" x="0" y="0" width="1440" height="1472" fill="#F5F7FA"/>
+  <g id="header">
+    <rect id="bg" x="0" y="0" width="1440" height="80" fill="#FFFFFF"/>
+    <rect id="brand-stripe" x="0" y="0" width="1440" height="4" fill="#A6192E"/>
+    <line x1="0" y1="79.5" x2="1440" y2="79.5" stroke="#EAECF0" stroke-width="1"/>
+    <g id="nav/logo-home">
+      <g id="logo">
+        <g id="logo/mark">
+          <rect x="120" y="24" width="36" height="36" rx="8" fill="#A6192E"/>
+          <rect x="120" y="35" width="36" height="14" fill="#F2B705"/>
+          <rect x="120" y="24" width="36" height="36" rx="8" fill="none" stroke="#A6192E" stroke-width="1"/>
+        </g>
+        <text x="168" y="40" font-family="Inter" font-size="17" font-weight="700" fill="#101828">Cita Previa Extranjería</text>
+        <text x="168" y="57" font-family="Inter" font-size="13" font-weight="400" fill="#475467">Administración Electrónica</text>
+      </g>
+    </g>
+    <g id="nav/main">
+      <g id="nav/idioma">
+        <rect x="1236" y="22" width="84" height="40" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+        <g id="icon/globe" transform="translate(1248 32) scale(0.833333)" fill="none" stroke="#475467" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.6 5.5 3.6 9s-1.1 6.5-3.6 9c-2.5-2.5-3.6-5.5-3.6-9S9.5 5.5 12 3z"/></g>
+        <text x="1274" y="47.5" font-family="Inter" font-size="15" font-weight="600" fill="#101828">ES</text>
+        <g id="icon/chev-down" transform="translate(1296 34) scale(0.666667)" fill="none" stroke="#475467" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+      </g>
+      <g id="nav/ayuda">
+        <text x="1158.94" y="47.5" font-family="Inter" font-size="15" font-weight="500" fill="#101828">Ayuda</text>
+      </g>
+      <g id="nav/anular-cita">
+        <text x="1050" y="47.5" font-family="Inter" font-size="15" font-weight="500" fill="#101828">Anular cita</text>
+      </g>
+      <g id="nav/consultar-mi-cita">
+        <text x="897.047" y="47.5" font-family="Inter" font-size="15" font-weight="500" fill="#101828">Consultar mi cita</text>
+      </g>
+      <g id="nav/pedir-cita">
+        <text x="797.719" y="47.5" font-family="Inter" font-size="15" font-weight="600" fill="#1F4E8C">Pedir cita</text>
+        <rect id="active-indicator" x="797.719" y="77" width="67.3281" height="3" fill="#1F4E8C"/>
+      </g>
+    </g>
+  </g>
+  <g id="stepper">
+    <rect id="bg" x="0" y="80" width="1440" height="76" fill="#FFFFFF"/>
+    <line x1="0" y1="155.5" x2="1440" y2="155.5" stroke="#EAECF0" stroke-width="1"/>
+    <g id="step/1-tramite">
+      <circle cx="136" cy="118" r="16" fill="#1F4E8C"/>
+      <g id="icon/check" transform="translate(128 110) scale(0.666667)" fill="none" stroke="#FFFFFF" stroke-width="3.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></g>
+      <text x="164" y="115" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Paso 1 de 4</text>
+      <text x="164" y="133" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Trámite</text>
+      <line x1="245.125" y1="118" x2="404" y2="118" stroke="#1F4E8C" stroke-width="2"/>
+    </g>
+    <g id="step/2-tus-datos">
+      <circle cx="436" cy="118" r="16" fill="#1F4E8C"/>
+      <g id="icon/check" transform="translate(428 110) scale(0.666667)" fill="none" stroke="#FFFFFF" stroke-width="3.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></g>
+      <text x="464" y="115" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Paso 2 de 4</text>
+      <text x="464" y="133" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Tus datos</text>
+      <line x1="550.5" y1="118" x2="704" y2="118" stroke="#1F4E8C" stroke-width="2"/>
+    </g>
+    <g id="step/3-fecha-y-hora">
+      <circle cx="736" cy="118" r="16" fill="#EEF4FB" stroke="#1F4E8C" stroke-width="2"/>
+      <text x="731.2" y="123.5" font-family="Inter" font-size="15" font-weight="700" fill="#1F4E8C">3</text>
+      <text x="764" y="115" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Paso 3 de 4</text>
+      <text x="764" y="133" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Fecha y hora</text>
+      <line x1="872.875" y1="118" x2="1004" y2="118" stroke="#D0D5DD" stroke-width="2"/>
+    </g>
+    <g id="step/4-confirmacion">
+      <circle cx="1036" cy="118" r="15.5" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <text x="1031" y="123.5" font-family="Inter" font-size="15" font-weight="600" fill="#667085">4</text>
+      <text x="1064" y="115" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Paso 4 de 4</text>
+      <text x="1064" y="133" font-family="Inter" font-size="15" font-weight="500" fill="#667085">Confirmación</text>
+    </g>
+  </g>
+  <g id="link/volver-datos">
+    <g id="icon/arrow-left" transform="translate(120 187) scale(0.75)" fill="none" stroke="#1F4E8C" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></g>
+    <text x="146" y="201.5" font-family="Inter" font-size="15" font-weight="600" fill="#1F4E8C">Volver a tus datos</text>
+  </g>
+  <g id="titulo-pagina">
+    <text x="120" y="254" font-family="Inter" font-size="32" font-weight="700" fill="#101828">Elige oficina, fecha y hora</text>
+    <text x="120" y="288" font-family="Inter" font-size="16" font-weight="400" fill="#475467">Solo te mostramos las oficinas de Barcelona que hacen este trámite.</text>
+  </g>
+  <g id="aviso/sesion">
+    <rect x="120" y="316" width="1200" height="52" rx="10" fill="#FFFAEB" stroke="#FEDF89" stroke-width="1"/>
+    <g id="icon/clock" transform="translate(136 330) scale(1)" fill="none" stroke="#B54708" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+    <text x="172" y="347.5" font-family="Inter" font-size="15" font-weight="600" fill="#B54708">Reservamos tu sesión durante 04:52 min.</text>
+    <text x="481.875" y="347.5" font-family="Inter" font-size="15" font-weight="400" fill="#B54708">Te avisaremos 1 minuto antes de que termine.</text>
+  </g>
+  <g id="oficinas">
+    <text x="120" y="414" font-family="Inter" font-size="20" font-weight="600" fill="#101828">1. Elige oficina</text>
+    <g id="card/oficina-1-seleccionada">
+      <rect x="120" y="436" width="792" height="68" rx="12" fill="#EEF4FB" stroke="#1F4E8C" stroke-width="2"/>
+      <g id="radio/oficina">
+        <circle cx="150" cy="470" r="9.25" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="1.5"/>
+        <circle cx="150" cy="470" r="5" fill="#1F4E8C"/>
+      </g>
+      <text x="176" y="465" font-family="Inter" font-size="16" font-weight="600" fill="#101828">Comisaría Rambla Guipúscoa</text>
+      <g id="icon/pin" transform="translate(176 474) scale(0.666667)" fill="none" stroke="#667085" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></g>
+      <text x="196" y="487" font-family="Inter" font-size="14" font-weight="400" fill="#475467">Rambla de Guipúscoa, 74 · Barcelona</text>
+      <g id="chip/citas-desde-14-ene">
+        <rect x="735" y="456" width="157" height="28" rx="14" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+        <g id="icon/calendar" transform="translate(745 463) scale(0.583333)" fill="none" stroke="#067647" stroke-width="3.42857" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g>
+        <text x="765" y="474.7" font-family="Inter" font-size="13" font-weight="500" fill="#067647">Citas desde 14 ene</text>
+      </g>
+    </g>
+    <g id="card/oficina-2">
+      <rect x="120" y="512" width="792" height="68" rx="12" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <g id="radio/oficina">
+        <circle cx="150" cy="546" r="9.25" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1.5"/>
+      </g>
+      <text x="176" y="541" font-family="Inter" font-size="16" font-weight="600" fill="#101828">Comisaría Mallorca – Granados</text>
+      <g id="icon/pin" transform="translate(176 550) scale(0.666667)" fill="none" stroke="#667085" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></g>
+      <text x="196" y="563" font-family="Inter" font-size="14" font-weight="400" fill="#475467">C/ Mallorca, 213 · Barcelona</text>
+      <g id="chip/sin-citas-ahora">
+        <rect x="761" y="532" width="131" height="28" rx="14" fill="#F5F7FA" stroke="#EAECF0" stroke-width="1"/>
+        <g id="icon/calendar-x" transform="translate(771 539) scale(0.583333)" fill="none" stroke="#475467" stroke-width="3.42857" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M10 13.5l4 4M14 13.5l-4 4"/></g>
+        <text x="791" y="550.7" font-family="Inter" font-size="13" font-weight="500" fill="#475467">Sin citas ahora</text>
+      </g>
+    </g>
+    <g id="card/oficina-3">
+      <rect x="120" y="588" width="792" height="68" rx="12" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <g id="radio/oficina">
+        <circle cx="150" cy="622" r="9.25" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1.5"/>
+      </g>
+      <text x="176" y="617" font-family="Inter" font-size="16" font-weight="600" fill="#101828">Comisaría de Sabadell</text>
+      <g id="icon/pin" transform="translate(176 626) scale(0.666667)" fill="none" stroke="#667085" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></g>
+      <text x="196" y="639" font-family="Inter" font-size="14" font-weight="400" fill="#475467">Sabadell · Barcelona</text>
+      <g id="chip/citas-desde-21-ene">
+        <rect x="735" y="608" width="157" height="28" rx="14" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+        <g id="icon/calendar" transform="translate(745 615) scale(0.583333)" fill="none" stroke="#067647" stroke-width="3.42857" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g>
+        <text x="765" y="626.7" font-family="Inter" font-size="13" font-weight="500" fill="#067647">Citas desde 21 ene</text>
+      </g>
+    </g>
+  </g>
+  <text x="120" y="710" font-family="Inter" font-size="20" font-weight="600" fill="#101828">2. Elige día y hora</text>
+  <g id="calendario">
+    <rect id="calendario/bg" x="120" y="732" width="384" height="420" rx="12" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+    <text x="144" y="772" font-family="Inter" font-size="18" font-weight="600" fill="#101828">Enero 2027</text>
+    <g id="btn/mes-anterior">
+      <rect x="396" y="750" width="36" height="36" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <g id="icon/chev-left" transform="translate(404 758) scale(0.833333)" fill="none" stroke="#98A2B3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></g>
+    </g>
+    <g id="btn/mes-siguiente">
+      <rect x="444" y="750" width="36" height="36" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <g id="icon/chev-right" transform="translate(452 758) scale(0.833333)" fill="none" stroke="#101828" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>
+    </g>
+    <text x="164.3" y="820.7" font-family="Inter" font-size="13" font-weight="600" fill="#667085">L</text>
+    <text x="210" y="820.7" font-family="Inter" font-size="13" font-weight="600" fill="#667085">M</text>
+    <text x="259.3" y="820.7" font-family="Inter" font-size="13" font-weight="600" fill="#667085">X</text>
+    <text x="308.2" y="820.7" font-family="Inter" font-size="13" font-weight="600" fill="#667085">J</text>
+    <text x="355.3" y="820.7" font-family="Inter" font-size="13" font-weight="600" fill="#667085">V</text>
+    <text x="403.8" y="820.7" font-family="Inter" font-size="13" font-weight="600" fill="#667085">S</text>
+    <text x="451.3" y="820.7" font-family="Inter" font-size="13" font-weight="600" fill="#667085">D</text>
+    <g id="dia/01">
+      <text x="357" y="857.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">1</text>
+    </g>
+    <g id="dia/02">
+      <text x="403.4" y="857.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">2</text>
+    </g>
+    <g id="dia/03">
+      <text x="451.4" y="857.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">3</text>
+    </g>
+    <g id="dia/04">
+      <text x="163.2" y="909.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">4</text>
+    </g>
+    <g id="dia/05">
+      <text x="211.4" y="909.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">5</text>
+    </g>
+    <g id="dia/06">
+      <text x="259.4" y="909.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">6</text>
+    </g>
+    <g id="dia/07">
+      <text x="307.8" y="909.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">7</text>
+    </g>
+    <g id="dia/08">
+      <text x="355.4" y="909.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">8</text>
+    </g>
+    <g id="dia/09">
+      <text x="403.4" y="909.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">9</text>
+    </g>
+    <g id="dia/10">
+      <text x="448.2" y="909.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">10</text>
+    </g>
+    <g id="dia/11">
+      <text x="161.9" y="961.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">11</text>
+    </g>
+    <g id="dia/12">
+      <text x="208.4" y="961.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">12</text>
+    </g>
+    <g id="dia/13">
+      <text x="256.3" y="961.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">13</text>
+    </g>
+    <g id="dia/14-disponible">
+      <circle cx="312" cy="956" r="20" fill="#EEF4FB" stroke="#D5E3F5" stroke-width="1"/>
+      <text x="303.8" y="961.5" font-family="Inter" font-size="15" font-weight="600" fill="#1F4E8C">14</text>
+    </g>
+    <g id="dia/15-disponible">
+      <circle cx="360" cy="956" r="20" fill="#EEF4FB" stroke="#D5E3F5" stroke-width="1"/>
+      <text x="352.1" y="961.5" font-family="Inter" font-size="15" font-weight="600" fill="#1F4E8C">15</text>
+    </g>
+    <g id="dia/16">
+      <text x="400.3" y="961.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">16</text>
+    </g>
+    <g id="dia/17">
+      <text x="448.7" y="961.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">17</text>
+    </g>
+    <g id="dia/18-disponible">
+      <circle cx="168" cy="1008" r="20" fill="#EEF4FB" stroke="#D5E3F5" stroke-width="1"/>
+      <text x="160" y="1013.5" font-family="Inter" font-size="15" font-weight="600" fill="#1F4E8C">18</text>
+    </g>
+    <g id="dia/19-seleccionado">
+      <circle cx="216" cy="1008" r="20" fill="#1F4E8C"/>
+      <text x="207.9" y="1013.5" font-family="Inter" font-size="15" font-weight="700" fill="#FFFFFF">19</text>
+    </g>
+    <g id="dia/20">
+      <text x="254.7" y="1013.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">20</text>
+    </g>
+    <g id="dia/21-disponible">
+      <circle cx="312" cy="1008" r="20" fill="#EEF4FB" stroke="#D5E3F5" stroke-width="1"/>
+      <text x="304.2" y="1013.5" font-family="Inter" font-size="15" font-weight="600" fill="#1F4E8C">21</text>
+    </g>
+    <g id="dia/22-disponible">
+      <circle cx="360" cy="1008" r="20" fill="#EEF4FB" stroke="#D5E3F5" stroke-width="1"/>
+      <text x="350.7" y="1013.5" font-family="Inter" font-size="15" font-weight="600" fill="#1F4E8C">22</text>
+    </g>
+    <g id="dia/23">
+      <text x="398.8" y="1013.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">23</text>
+    </g>
+    <g id="dia/24">
+      <text x="446.7" y="1013.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">24</text>
+    </g>
+    <g id="dia/25-disponible">
+      <circle cx="168" cy="1060" r="20" fill="#EEF4FB" stroke="#D5E3F5" stroke-width="1"/>
+      <text x="158.6" y="1065.5" font-family="Inter" font-size="15" font-weight="600" fill="#1F4E8C">25</text>
+    </g>
+    <g id="dia/26-disponible">
+      <circle cx="216" cy="1060" r="20" fill="#EEF4FB" stroke="#D5E3F5" stroke-width="1"/>
+      <text x="206.5" y="1065.5" font-family="Inter" font-size="15" font-weight="600" fill="#1F4E8C">26</text>
+    </g>
+    <g id="dia/27">
+      <text x="255.2" y="1065.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">27</text>
+    </g>
+    <g id="dia/28-disponible">
+      <circle cx="312" cy="1060" r="20" fill="#EEF4FB" stroke="#D5E3F5" stroke-width="1"/>
+      <text x="302.5" y="1065.5" font-family="Inter" font-size="15" font-weight="600" fill="#1F4E8C">28</text>
+    </g>
+    <g id="dia/29">
+      <text x="350.8" y="1065.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">29</text>
+    </g>
+    <g id="dia/30">
+      <text x="398.6" y="1065.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">30</text>
+    </g>
+    <g id="dia/31">
+      <text x="448.3" y="1065.5" font-family="Inter" font-size="15" font-weight="400" fill="#98A2B3">31</text>
+    </g>
+    <g id="leyenda">
+      <circle cx="152" cy="1128" r="7" fill="#EEF4FB" stroke="#D5E3F5" stroke-width="1"/>
+      <text x="166" y="1132" font-family="Inter" font-size="13" font-weight="400" fill="#475467">Con citas libres</text>
+      <circle cx="296" cy="1128" r="7" fill="#1F4E8C"/>
+      <text x="310" y="1132" font-family="Inter" font-size="13" font-weight="400" fill="#475467">Seleccionado</text>
+    </g>
+  </g>
+  <g id="horas">
+    <rect id="horas/bg" x="528" y="732" width="384" height="420" rx="12" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+    <text x="552" y="772" font-family="Inter" font-size="18" font-weight="600" fill="#101828">Martes, 19 de enero</text>
+    <text x="552" y="798" font-family="Inter" font-size="14" font-weight="400" fill="#475467">8 horas libres · Toca una para elegirla</text>
+    <g id="hora/0900">
+      <rect x="552" y="828" width="104" height="48" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <text x="580.5" y="857.8" font-family="Inter" font-size="16" font-weight="600" fill="#101828">09:00</text>
+    </g>
+    <g id="hora/0920-ocupada">
+      <rect x="668" y="828" width="104" height="48" rx="8" fill="#F2F4F7" stroke="#EAECF0" stroke-width="1"/>
+      <text x="697.8" y="857.8" font-family="Inter" font-size="16" font-weight="400" fill="#98A2B3">09:20</text>
+      <line x1="698" y1="852" x2="742" y2="852" stroke="#98A2B3" stroke-width="1.5"/>
+    </g>
+    <g id="hora/0940">
+      <rect x="784" y="828" width="104" height="48" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <text x="812.4" y="857.8" font-family="Inter" font-size="16" font-weight="600" fill="#101828">09:40</text>
+    </g>
+    <g id="hora/1000-seleccionada">
+      <rect x="552" y="888" width="104" height="48" rx="8" fill="#1F4E8C"/>
+      <g id="icon/check" transform="translate(566 903) scale(0.75)" fill="none" stroke="#FFFFFF" stroke-width="3.33333" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></g>
+      <text x="591.7" y="917.8" font-family="Inter" font-size="16" font-weight="700" fill="#FFFFFF">10:00</text>
+    </g>
+    <g id="hora/1020">
+      <rect x="668" y="888" width="104" height="48" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <text x="698.5" y="917.8" font-family="Inter" font-size="16" font-weight="600" fill="#101828">10:20</text>
+    </g>
+    <g id="hora/1040-ocupada">
+      <rect x="784" y="888" width="104" height="48" rx="8" fill="#F2F4F7" stroke="#EAECF0" stroke-width="1"/>
+      <text x="815.2" y="917.8" font-family="Inter" font-size="16" font-weight="400" fill="#98A2B3">10:40</text>
+      <line x1="814" y1="912" x2="858" y2="912" stroke="#98A2B3" stroke-width="1.5"/>
+    </g>
+    <g id="hora/1100">
+      <rect x="552" y="948" width="104" height="48" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <text x="584.1" y="977.8" font-family="Inter" font-size="16" font-weight="600" fill="#101828">11:00</text>
+    </g>
+    <g id="hora/1140">
+      <rect x="668" y="948" width="104" height="48" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <text x="700.1" y="977.8" font-family="Inter" font-size="16" font-weight="600" fill="#101828">11:40</text>
+    </g>
+    <g id="hora/1220-ocupada">
+      <rect x="784" y="948" width="104" height="48" rx="8" fill="#F2F4F7" stroke="#EAECF0" stroke-width="1"/>
+      <text x="815.6" y="977.8" font-family="Inter" font-size="16" font-weight="400" fill="#98A2B3">12:20</text>
+      <line x1="814" y1="972" x2="858" y2="972" stroke="#98A2B3" stroke-width="1.5"/>
+    </g>
+    <g id="hora/1300">
+      <rect x="552" y="1008" width="104" height="48" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <text x="582.4" y="1037.8" font-family="Inter" font-size="16" font-weight="600" fill="#101828">13:00</text>
+    </g>
+    <g id="hora/1320">
+      <rect x="668" y="1008" width="104" height="48" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <text x="698.7" y="1037.8" font-family="Inter" font-size="16" font-weight="600" fill="#101828">13:20</text>
+    </g>
+    <g id="hora/1340-ocupada">
+      <rect x="784" y="1008" width="104" height="48" rx="8" fill="#F2F4F7" stroke="#EAECF0" stroke-width="1"/>
+      <text x="815.3" y="1037.8" font-family="Inter" font-size="16" font-weight="400" fill="#98A2B3">13:40</text>
+      <line x1="814" y1="1032" x2="858" y2="1032" stroke="#98A2B3" stroke-width="1.5"/>
+    </g>
+    <text x="552" y="1132" font-family="Inter" font-size="13" font-weight="400" fill="#475467">Las horas tachadas ya están ocupadas.</text>
+  </g>
+  <g id="card/resumen">
+    <rect id="card/resumen/bg" x="936" y="392" width="384" height="492" rx="12" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+    <text x="960" y="436" font-family="Inter" font-size="18" font-weight="600" fill="#101828">Resumen de tu cita</text>
+    <g id="resumen/tramite">
+      <line x1="960" y1="460" x2="1296" y2="460" stroke="#EAECF0" stroke-width="1"/>
+      <g id="icon/fingerprint" transform="translate(960 476) scale(0.833333)" fill="none" stroke="#667085" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a7.5 7.5 0 0 1 14 0"/><path d="M7.5 20c-1-2-1.5-4-1.5-6.5a6 6 0 0 1 12 0"/><path d="M9.5 13.5a2.5 2.5 0 0 1 5 0c0 2.5.3 4.6 1.3 6.5"/><path d="M12 13.5c0 3 .6 5.2 2 7"/><path d="M18 16.5c0 1.2-.1 2.3-.4 3.3"/><path d="M9.5 17c.2 1.4.6 2.6 1.3 3.7"/></g>
+      <text x="992" y="488" font-family="Inter" font-size="13" font-weight="500" fill="#667085">Trámite</text>
+      <text x="992" y="512" font-family="Inter" font-size="15" font-weight="500" fill="#101828">Toma de huella (TIE)</text>
+    </g>
+    <g id="resumen/titular">
+      <line x1="960" y1="532" x2="1296" y2="532" stroke="#EAECF0" stroke-width="1"/>
+      <g id="icon/user" transform="translate(960 548) scale(0.833333)" fill="none" stroke="#667085" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></g>
+      <text x="992" y="560" font-family="Inter" font-size="13" font-weight="500" fill="#667085">Titular</text>
+      <text x="992" y="584" font-family="Inter" font-size="15" font-weight="500" fill="#101828">Amina Haddad · Y1234567X</text>
+    </g>
+    <g id="resumen/oficina">
+      <line x1="960" y1="604" x2="1296" y2="604" stroke="#EAECF0" stroke-width="1"/>
+      <g id="icon/pin" transform="translate(960 620) scale(0.833333)" fill="none" stroke="#667085" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></g>
+      <text x="992" y="632" font-family="Inter" font-size="13" font-weight="500" fill="#667085">Oficina</text>
+      <text x="992" y="656" font-family="Inter" font-size="15" font-weight="500" fill="#101828">Comisaría Rambla Guipúscoa</text>
+    </g>
+    <g id="resumen/fecha-y-hora">
+      <line x1="960" y1="676" x2="1296" y2="676" stroke="#EAECF0" stroke-width="1"/>
+      <g id="icon/calendar" transform="translate(960 692) scale(0.833333)" fill="none" stroke="#667085" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g>
+      <text x="992" y="704" font-family="Inter" font-size="13" font-weight="500" fill="#667085">Fecha y hora</text>
+      <text x="992" y="728" font-family="Inter" font-size="15" font-weight="500" fill="#101828">Mar 19 ene 2027 · 10:00</text>
+    </g>
+    <g id="btn/confirmar-cita">
+      <rect id="container" x="960" y="764" width="336" height="48" rx="8" fill="#1F4E8C"/>
+      <text x="1058.61" y="793.8" font-family="Inter" font-size="16" font-weight="600" fill="#FFFFFF">Confirmar cita</text>
+      <g id="icon/arrow-right" transform="translate(1177.39 778) scale(0.833333)" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g>
+    </g>
+    <g id="nota">
+      <g id="icon/info" transform="translate(960 826) scale(0.75)" fill="none" stroke="#667085" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.4"/></g>
+      <g id="nota/texto">
+        <text x="988" y="833.2" font-family="Inter" font-size="13" font-weight="400" fill="#475467">Revisa los datos. Al confirmar recibirás el</text>
+        <text x="988" y="853.2" font-family="Inter" font-size="13" font-weight="400" fill="#475467">justificante.</text>
+      </g>
+    </g>
+  </g>
+  <g id="footer">
+    <rect id="bg" x="0" y="1240" width="1440" height="232" fill="#0E1B2E"/>
+    <g id="logo">
+      <g id="logo/mark">
+        <rect x="120" y="1288" width="36" height="36" rx="8" fill="#A6192E"/>
+        <rect x="120" y="1299" width="36" height="14" fill="#F2B705"/>
+        <rect x="120" y="1288" width="36" height="36" rx="8" fill="none" stroke="#A6192E" stroke-width="1"/>
+      </g>
+      <text x="168" y="1304" font-family="Inter" font-size="17" font-weight="700" fill="#FFFFFF">Cita Previa Extranjería</text>
+      <text x="168" y="1321" font-family="Inter" font-size="13" font-weight="400" fill="#C2CADB">Administración Electrónica</text>
+    </g>
+    <g id="descripcion">
+      <text x="120" y="1354.5" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Cita previa para trámites de extranjería ante la Policía</text>
+      <text x="120" y="1376.5" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Nacional y las Oficinas de Extranjería.</text>
+    </g>
+    <g id="footer/gestiones">
+      <text x="732" y="1302" font-family="Inter" font-size="14" font-weight="600" fill="#FFFFFF">Gestiones</text>
+      <text x="732" y="1334" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Pedir cita</text>
+      <text x="732" y="1362" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Consultar mi cita</text>
+      <text x="732" y="1390" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Anular cita</text>
+    </g>
+    <g id="footer/ayuda">
+      <text x="936" y="1302" font-family="Inter" font-size="14" font-weight="600" fill="#FFFFFF">Ayuda</text>
+      <text x="936" y="1334" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Preguntas frecuentes</text>
+      <text x="936" y="1362" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Qué documentos llevar</text>
+      <text x="936" y="1390" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Contacto</text>
+    </g>
+    <g id="footer/sitio">
+      <text x="1140" y="1302" font-family="Inter" font-size="14" font-weight="600" fill="#FFFFFF">Sitio</text>
+      <text x="1140" y="1334" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Accesibilidad</text>
+      <text x="1140" y="1362" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Aviso legal</text>
+      <text x="1140" y="1390" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Protección de datos</text>
+    </g>
+    <line x1="120" y1="1420" x2="1320" y2="1420" stroke="#24324A" stroke-width="1"/>
+    <text x="120" y="1450" font-family="Inter" font-size="13" font-weight="400" fill="#8C97AB">Rediseño conceptual · Proyecto académico de comunicación visual · No es un sitio oficial</text>
+    <text x="1185.3" y="1450.7" font-family="Inter" font-size="13" font-weight="400" fill="#8C97AB">Contenido de ejemplo</text>
+  </g>
+</svg>

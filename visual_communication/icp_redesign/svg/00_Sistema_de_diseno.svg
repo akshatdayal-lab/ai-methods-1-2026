@@ -1,0 +1,371 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2600" viewBox="0 0 1440 2600" fill="none">
+  <title>00 Sistema de diseño – Cita Previa Extranjería (rediseño)</title>
+  <rect id="frame-bg" x="0" y="0" width="1440" height="2600" fill="#F5F7FA"/>
+  <rect id="bg-white" x="0" y="0" width="1440" height="2600" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1440" height="6" fill="#A6192E"/>
+  <g id="portada">
+    <g id="logo">
+      <g id="logo/mark">
+        <rect x="120" y="48" width="36" height="36" rx="8" fill="#A6192E"/>
+        <rect x="120" y="59" width="36" height="14" fill="#F2B705"/>
+        <rect x="120" y="48" width="36" height="36" rx="8" fill="none" stroke="#A6192E" stroke-width="1"/>
+      </g>
+      <text x="168" y="64" font-family="Inter" font-size="17" font-weight="700" fill="#101828">Cita Previa Extranjería</text>
+      <text x="168" y="81" font-family="Inter" font-size="13" font-weight="400" fill="#475467">Administración Electrónica</text>
+    </g>
+    <text x="120" y="160" font-family="Inter" font-size="44" font-weight="700" fill="#101828">Sistema de diseño</text>
+    <text x="120" y="196" font-family="Inter" font-size="17" font-weight="400" fill="#475467">Rediseño conceptual de Cita Previa Extranjería (ICP) · Escritorio 1440 px · Fuente Inter</text>
+  </g>
+  <g id="titulo/color">
+    <text x="120" y="260" font-family="Inter" font-size="14" font-weight="700" fill="#A6192E">01</text>
+    <text x="152" y="260" font-family="Inter" font-size="22" font-weight="700" fill="#101828">Color</text>
+    <line x1="120" y1="276" x2="1320" y2="276" stroke="#EAECF0" stroke-width="1"/>
+  </g>
+  <g id="color/primary">
+    <rect x="120" y="304" width="180" height="96" rx="12" fill="#1F4E8C" stroke="#EAECF0" stroke-width="1"/>
+    <text x="120" y="426" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Primario</text>
+    <text x="120" y="448" font-family="Inter" font-size="13" font-weight="500" fill="#475467">#1F4E8C</text>
+    <text x="120" y="468" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Acciones, enlaces, foco</text>
+    <text x="120" y="486" font-family="Inter" font-size="12" font-weight="500" fill="#475467">Contraste 8.3:1 con blanco</text>
+  </g>
+  <g id="color/primary_dark">
+    <rect x="324" y="304" width="180" height="96" rx="12" fill="#163A69" stroke="#EAECF0" stroke-width="1"/>
+    <text x="324" y="426" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Primario oscuro</text>
+    <text x="324" y="448" font-family="Inter" font-size="13" font-weight="500" fill="#475467">#163A69</text>
+    <text x="324" y="468" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Hover / pulsado</text>
+    <text x="324" y="486" font-family="Inter" font-size="12" font-weight="500" fill="#475467">Contraste 11.4:1 con blanco</text>
+  </g>
+  <g id="color/primary_50">
+    <rect x="528" y="304" width="180" height="96" rx="12" fill="#EEF4FB" stroke="#EAECF0" stroke-width="1"/>
+    <text x="528" y="426" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Primario 50</text>
+    <text x="528" y="448" font-family="Inter" font-size="13" font-weight="500" fill="#475467">#EEF4FB</text>
+    <text x="528" y="468" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Fondos seleccionados</text>
+    <text x="528" y="486" font-family="Inter" font-size="12" font-weight="500" fill="#475467">Contraste 16.0:1 con texto</text>
+  </g>
+  <g id="color/accent">
+    <rect x="732" y="304" width="180" height="96" rx="12" fill="#A6192E" stroke="#EAECF0" stroke-width="1"/>
+    <text x="732" y="426" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Acento institucional</text>
+    <text x="732" y="448" font-family="Inter" font-size="13" font-weight="500" fill="#475467">#A6192E</text>
+    <text x="732" y="468" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Marca, franja superior</text>
+    <text x="732" y="486" font-family="Inter" font-size="12" font-weight="500" fill="#475467">Contraste 7.5:1 con blanco</text>
+  </g>
+  <g id="color/gold">
+    <rect x="936" y="304" width="180" height="96" rx="12" fill="#F2B705" stroke="#EAECF0" stroke-width="1"/>
+    <text x="936" y="426" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Oro</text>
+    <text x="936" y="448" font-family="Inter" font-size="13" font-weight="500" fill="#475467">#F2B705</text>
+    <text x="936" y="468" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Solo en la marca</text>
+    <text x="936" y="486" font-family="Inter" font-size="12" font-weight="500" fill="#475467">Contraste 9.8:1 con texto</text>
+  </g>
+  <g id="color/text">
+    <rect x="1140" y="304" width="180" height="96" rx="12" fill="#101828" stroke="#EAECF0" stroke-width="1"/>
+    <text x="1140" y="426" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Texto</text>
+    <text x="1140" y="448" font-family="Inter" font-size="13" font-weight="500" fill="#475467">#101828</text>
+    <text x="1140" y="468" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Títulos y texto</text>
+    <text x="1140" y="486" font-family="Inter" font-size="12" font-weight="500" fill="#475467">Contraste 17.7:1 con blanco</text>
+  </g>
+  <g id="color/text2">
+    <rect x="120" y="500" width="180" height="96" rx="12" fill="#475467" stroke="#EAECF0" stroke-width="1"/>
+    <text x="120" y="622" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Texto 2</text>
+    <text x="120" y="644" font-family="Inter" font-size="13" font-weight="500" fill="#475467">#475467</text>
+    <text x="120" y="664" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Texto secundario</text>
+    <text x="120" y="682" font-family="Inter" font-size="12" font-weight="500" fill="#475467">Contraste 7.7:1 con blanco</text>
+  </g>
+  <g id="color/border">
+    <rect x="324" y="500" width="180" height="96" rx="12" fill="#D0D5DD" stroke="#EAECF0" stroke-width="1"/>
+    <text x="324" y="622" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Borde</text>
+    <text x="324" y="644" font-family="Inter" font-size="13" font-weight="500" fill="#475467">#D0D5DD</text>
+    <text x="324" y="664" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Bordes de campos</text>
+    <text x="324" y="682" font-family="Inter" font-size="12" font-weight="500" fill="#475467">Contraste 12.0:1 con texto</text>
+  </g>
+  <g id="color/bg">
+    <rect x="528" y="500" width="180" height="96" rx="12" fill="#F5F7FA" stroke="#EAECF0" stroke-width="1"/>
+    <text x="528" y="622" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Fondo</text>
+    <text x="528" y="644" font-family="Inter" font-size="13" font-weight="500" fill="#475467">#F5F7FA</text>
+    <text x="528" y="664" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Fondo de página</text>
+    <text x="528" y="682" font-family="Inter" font-size="12" font-weight="500" fill="#475467">Contraste 16.5:1 con texto</text>
+  </g>
+  <g id="color/success">
+    <rect x="732" y="500" width="180" height="96" rx="12" fill="#067647" stroke="#EAECF0" stroke-width="1"/>
+    <text x="732" y="622" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Éxito</text>
+    <text x="732" y="644" font-family="Inter" font-size="13" font-weight="500" fill="#475467">#067647</text>
+    <text x="732" y="664" font-family="Inter" font-size="12" font-weight="400" fill="#667085">OK, citas libres</text>
+    <text x="732" y="682" font-family="Inter" font-size="12" font-weight="500" fill="#475467">Contraste 5.7:1 con blanco</text>
+  </g>
+  <g id="color/warning">
+    <rect x="936" y="500" width="180" height="96" rx="12" fill="#B54708" stroke="#EAECF0" stroke-width="1"/>
+    <text x="936" y="622" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Aviso</text>
+    <text x="936" y="644" font-family="Inter" font-size="13" font-weight="500" fill="#475467">#B54708</text>
+    <text x="936" y="664" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Avisos, tiempo</text>
+    <text x="936" y="682" font-family="Inter" font-size="12" font-weight="500" fill="#475467">Contraste 5.4:1 con blanco</text>
+  </g>
+  <g id="color/error">
+    <rect x="1140" y="500" width="180" height="96" rx="12" fill="#B42318" stroke="#EAECF0" stroke-width="1"/>
+    <text x="1140" y="622" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Error</text>
+    <text x="1140" y="644" font-family="Inter" font-size="13" font-weight="500" fill="#475467">#B42318</text>
+    <text x="1140" y="664" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Errores, anular</text>
+    <text x="1140" y="682" font-family="Inter" font-size="12" font-weight="500" fill="#475467">Contraste 6.6:1 con blanco</text>
+  </g>
+  <g id="titulo/tipografía">
+    <text x="120" y="760" font-family="Inter" font-size="14" font-weight="700" fill="#A6192E">02</text>
+    <text x="152" y="760" font-family="Inter" font-size="22" font-weight="700" fill="#101828">Tipografía</text>
+    <line x1="120" y1="776" x2="1320" y2="776" stroke="#EAECF0" stroke-width="1"/>
+  </g>
+  <g id="tipo/display">
+    <text x="120" y="834" font-family="Inter" font-size="14" font-weight="600" fill="#475467">Display / H1</text>
+    <text x="120" y="854" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Inter 700 · 44/54 px</text>
+    <text x="426" y="842" font-family="Inter" font-size="44" font-weight="700" fill="#101828">Pide cita para tu trámite</text>
+  </g>
+  <g id="tipo/h1">
+    <text x="120" y="902" font-family="Inter" font-size="14" font-weight="600" fill="#475467">H1 página</text>
+    <text x="120" y="922" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Inter 700 · 32/40 px</text>
+    <text x="426" y="910" font-family="Inter" font-size="32" font-weight="700" fill="#101828">Elige oficina, fecha y hora</text>
+  </g>
+  <g id="tipo/h2">
+    <text x="120" y="970" font-family="Inter" font-size="14" font-weight="600" fill="#475467">H2 sección</text>
+    <text x="120" y="990" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Inter 600 · 28/36 px</text>
+    <text x="426" y="978" font-family="Inter" font-size="28" font-weight="600" fill="#101828">Trámites más solicitados</text>
+  </g>
+  <g id="tipo/h3">
+    <text x="120" y="1038" font-family="Inter" font-size="14" font-weight="600" fill="#475467">H3 tarjeta</text>
+    <text x="120" y="1058" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Inter 600 · 20/28 px</text>
+    <text x="426" y="1046" font-family="Inter" font-size="20" font-weight="600" fill="#101828">Documento de identidad</text>
+  </g>
+  <g id="tipo/cuerpo">
+    <text x="120" y="1106" font-family="Inter" font-size="14" font-weight="600" fill="#475467">Cuerpo grande</text>
+    <text x="120" y="1126" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Inter 400 · 18/28 px</text>
+    <text x="426" y="1114" font-family="Inter" font-size="18" font-weight="400" fill="#101828">Elige la provincia y el trámite.</text>
+  </g>
+  <g id="tipo/cuerpo">
+    <text x="120" y="1174" font-family="Inter" font-size="14" font-weight="600" fill="#475467">Cuerpo</text>
+    <text x="120" y="1194" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Inter 400 · 16/24 px</text>
+    <text x="426" y="1182" font-family="Inter" font-size="16" font-weight="400" fill="#101828">Los usamos solo para identificarte.</text>
+  </g>
+  <g id="tipo/pequeño">
+    <text x="120" y="1242" font-family="Inter" font-size="14" font-weight="600" fill="#475467">Pequeño / etiqueta</text>
+    <text x="120" y="1262" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Inter 500 · 14/20 px</text>
+    <text x="426" y="1250" font-family="Inter" font-size="14" font-weight="500" fill="#101828">Número de NIE</text>
+  </g>
+  <g id="tipo/nota">
+    <text x="120" y="1310" font-family="Inter" font-size="14" font-weight="600" fill="#475467">Nota</text>
+    <text x="120" y="1330" font-family="Inter" font-size="12" font-weight="400" fill="#667085">Inter 400 · 13/18 px</text>
+    <text x="426" y="1318" font-family="Inter" font-size="13" font-weight="400" fill="#101828">Las horas tachadas ya están ocupadas.</text>
+  </g>
+  <g id="titulo/espaciado, retícula y radios">
+    <text x="120" y="1384" font-family="Inter" font-size="14" font-weight="700" fill="#A6192E">03</text>
+    <text x="152" y="1384" font-family="Inter" font-size="22" font-weight="700" fill="#101828">Espaciado, retícula y radios</text>
+    <line x1="120" y1="1400" x2="1320" y2="1400" stroke="#EAECF0" stroke-width="1"/>
+  </g>
+  <g id="espaciado">
+    <text x="120" y="1440" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Escala de 4 px</text>
+    <rect x="168" y="1460" width="12" height="18" rx="3" fill="#D5E3F5"/>
+    <text x="120" y="1474" font-family="Inter" font-size="13" font-weight="600" fill="#475467">4</text>
+    <rect x="168" y="1490" width="24" height="18" rx="3" fill="#D5E3F5"/>
+    <text x="120" y="1504" font-family="Inter" font-size="13" font-weight="600" fill="#475467">8</text>
+    <rect x="168" y="1520" width="36" height="18" rx="3" fill="#D5E3F5"/>
+    <text x="120" y="1534" font-family="Inter" font-size="13" font-weight="600" fill="#475467">12</text>
+    <rect x="168" y="1550" width="48" height="18" rx="3" fill="#D5E3F5"/>
+    <text x="120" y="1564" font-family="Inter" font-size="13" font-weight="600" fill="#475467">16</text>
+    <rect x="168" y="1580" width="72" height="18" rx="3" fill="#D5E3F5"/>
+    <text x="120" y="1594" font-family="Inter" font-size="13" font-weight="600" fill="#475467">24</text>
+    <rect x="168" y="1610" width="96" height="18" rx="3" fill="#D5E3F5"/>
+    <text x="120" y="1624" font-family="Inter" font-size="13" font-weight="600" fill="#475467">32</text>
+    <rect x="168" y="1640" width="144" height="18" rx="3" fill="#D5E3F5"/>
+    <text x="120" y="1654" font-family="Inter" font-size="13" font-weight="600" fill="#475467">48</text>
+    <rect x="168" y="1670" width="192" height="18" rx="3" fill="#D5E3F5"/>
+    <text x="120" y="1684" font-family="Inter" font-size="13" font-weight="600" fill="#475467">64</text>
+  </g>
+  <g id="reticula">
+    <text x="528" y="1440" font-family="Inter" font-size="15" font-weight="600" fill="#101828">12 columnas · 78 px · medianil 24 px · márgenes 120 px · contenido 1200 px</text>
+    <rect x="528" y="1460" width="792" height="200" rx="8" fill="#F5F7FA"/>
+    <rect x="594" y="1460" width="42.9" height="200" fill="#A6192E" opacity="0.12"/>
+    <rect x="650.1" y="1460" width="42.9" height="200" fill="#A6192E" opacity="0.12"/>
+    <rect x="706.2" y="1460" width="42.9" height="200" fill="#A6192E" opacity="0.12"/>
+    <rect x="762.3" y="1460" width="42.9" height="200" fill="#A6192E" opacity="0.12"/>
+    <rect x="818.4" y="1460" width="42.9" height="200" fill="#A6192E" opacity="0.12"/>
+    <rect x="874.5" y="1460" width="42.9" height="200" fill="#A6192E" opacity="0.12"/>
+    <rect x="930.6" y="1460" width="42.9" height="200" fill="#A6192E" opacity="0.12"/>
+    <rect x="986.7" y="1460" width="42.9" height="200" fill="#A6192E" opacity="0.12"/>
+    <rect x="1042.8" y="1460" width="42.9" height="200" fill="#A6192E" opacity="0.12"/>
+    <rect x="1098.9" y="1460" width="42.9" height="200" fill="#A6192E" opacity="0.12"/>
+    <rect x="1155" y="1460" width="42.9" height="200" fill="#A6192E" opacity="0.12"/>
+    <rect x="1211.1" y="1460" width="42.9" height="200" fill="#A6192E" opacity="0.12"/>
+    <text x="536" y="1680" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Frame 1440 px</text>
+  </g>
+  <g id="radios">
+    <rect x="528" y="1714" width="72" height="56" rx="6" fill="#EEF4FB" stroke="#1F4E8C" stroke-width="1"/>
+    <text x="528" y="1794" font-family="Inter" font-size="13" font-weight="500" fill="#475467">6 · chips internos</text>
+    <rect x="728" y="1714" width="72" height="56" rx="8" fill="#EEF4FB" stroke="#1F4E8C" stroke-width="1"/>
+    <text x="728" y="1794" font-family="Inter" font-size="13" font-weight="500" fill="#475467">8 · botones, campos</text>
+    <rect x="928" y="1714" width="72" height="56" rx="12" fill="#EEF4FB" stroke="#1F4E8C" stroke-width="1"/>
+    <text x="928" y="1794" font-family="Inter" font-size="13" font-weight="500" fill="#475467">12 · tarjetas</text>
+    <rect x="1128" y="1714" width="72" height="56" rx="28" fill="#EEF4FB" stroke="#1F4E8C" stroke-width="1"/>
+    <text x="1128" y="1794" font-family="Inter" font-size="13" font-weight="500" fill="#475467">pill · chips</text>
+  </g>
+  <g id="titulo/botones y controles">
+    <text x="120" y="1852" font-family="Inter" font-size="14" font-weight="700" fill="#A6192E">04</text>
+    <text x="152" y="1852" font-family="Inter" font-size="22" font-weight="700" fill="#101828">Botones y controles</text>
+    <line x1="120" y1="1868" x2="1320" y2="1868" stroke="#EAECF0" stroke-width="1"/>
+  </g>
+  <g id="botones">
+    <g id="ejemplo/btn-primary">
+      <rect id="container" x="120" y="1896" width="171" height="48" rx="8" fill="#1F4E8C"/>
+      <g id="icon/search" transform="translate(143.781 1910) scale(0.833333)" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></g>
+      <text x="171.781" y="1925.8" font-family="Inter" font-size="16" font-weight="600" fill="#FFFFFF">Buscar citas</text>
+    </g>
+    <text x="120" y="1968" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Primario</text>
+    <g id="ejemplo/btn-secondary">
+      <rect id="container" x="323" y="1896" width="126" height="48" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <g id="icon/arrow-left" transform="translate(347.141 1910) scale(0.833333)" fill="none" stroke="#101828" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></g>
+      <text x="375.141" y="1925.8" font-family="Inter" font-size="16" font-weight="600" fill="#101828">Volver</text>
+    </g>
+    <text x="323" y="1968" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Secundario</text>
+    <g id="ejemplo/btn-tertiary">
+      <rect id="container" x="481" y="1896" width="122" height="48" rx="8" fill="none"/>
+      <text x="504.82" y="1925.8" font-family="Inter" font-size="16" font-weight="600" fill="#1F4E8C">Ver todos</text>
+    </g>
+    <text x="481" y="1968" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Terciario</text>
+    <g id="ejemplo/btn-disabled">
+      <rect id="container" x="635" y="1896" width="159" height="48" rx="8" fill="#F2F4F7" stroke="#EAECF0" stroke-width="1"/>
+      <text x="659.109" y="1925.8" font-family="Inter" font-size="16" font-weight="600" fill="#98A2B3">Confirmar cita</text>
+    </g>
+    <text x="635" y="1968" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Deshabilitado</text>
+    <g id="ejemplo/btn-danger">
+      <rect id="container" x="826" y="1896" width="127" height="48" rx="8" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
+      <g id="icon/calendar-x" transform="translate(850.016 1910) scale(0.833333)" fill="none" stroke="#B42318" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M10 13.5l4 4M14 13.5l-4 4"/></g>
+      <text x="878.016" y="1925.8" font-family="Inter" font-size="16" font-weight="600" fill="#B42318">Anular</text>
+    </g>
+    <text x="826" y="1968" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Peligro</text>
+    <g id="ejemplo/foco">
+      <rect x="982" y="1893" width="166" height="54" rx="10" fill="none" stroke="#D5E3F5" stroke-width="3"/>
+      <g id="ejemplo/btn-foco">
+        <rect id="container" x="985" y="1896" width="160" height="48" rx="8" fill="#1F4E8C"/>
+        <text x="1015.42" y="1925.8" font-family="Inter" font-size="16" font-weight="600" fill="#FFFFFF">Foco teclado</text>
+      </g>
+      <text x="985" y="1968" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Anillo de foco 3 px</text>
+    </g>
+    <g id="chip/policia-nacional">
+      <rect x="120" y="1996" width="119" height="26" rx="13" fill="#EEF4FB" stroke="#D5E3F5" stroke-width="1"/>
+      <text x="130" y="2013.7" font-family="Inter" font-size="13" font-weight="500" fill="#1F4E8C">Policía Nacional</text>
+    </g>
+    <g id="chip/citas-desde-14-ene">
+      <rect x="270" y="1996" width="157" height="26" rx="13" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+      <g id="icon/calendar" transform="translate(280 2002) scale(0.583333)" fill="none" stroke="#067647" stroke-width="3.42857" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g>
+      <text x="300" y="2013.7" font-family="Inter" font-size="13" font-weight="500" fill="#067647">Citas desde 14 ene</text>
+    </g>
+    <g id="chip/sin-citas-ahora">
+      <rect x="450" y="1996" width="131" height="26" rx="13" fill="#F5F7FA" stroke="#EAECF0" stroke-width="1"/>
+      <g id="icon/calendar-x" transform="translate(460 2002) scale(0.583333)" fill="none" stroke="#475467" stroke-width="3.42857" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M10 13.5l4 4M14 13.5l-4 4"/></g>
+      <text x="480" y="2013.7" font-family="Inter" font-size="13" font-weight="500" fill="#475467">Sin citas ahora</text>
+    </g>
+    <g id="chip/primera-tarjeta">
+      <rect x="600" y="1996" width="132" height="26" rx="13" fill="#EEF4FB" stroke="#D5E3F5" stroke-width="1"/>
+      <text x="610" y="2013.7" font-family="Inter" font-size="13" font-weight="500" fill="#1F4E8C">Primera tarjeta</text>
+      <g id="icon/x" transform="translate(707.703 2002) scale(0.583333)" fill="none" stroke="#1F4E8C" stroke-width="3.42857" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+    </g>
+    <g id="checkbox/casilla">
+      <rect x="760" y="1999" width="20" height="20" rx="4" fill="#1F4E8C"/>
+      <g id="icon/check" transform="translate(762 2001) scale(0.666667)" fill="none" stroke="#FFFFFF" stroke-width="3.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></g>
+      <text x="790" y="2014.5" font-family="Inter" font-size="15" font-weight="400" fill="#101828">Casilla</text>
+    </g>
+    <g id="radio/opcion">
+      <circle cx="890" cy="2009" r="9.25" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="1.5"/>
+      <circle cx="890" cy="2009" r="5" fill="#1F4E8C"/>
+      <text x="910" y="2014.5" font-family="Inter" font-size="15" font-weight="500" fill="#101828">Opción</text>
+    </g>
+  </g>
+  <g id="titulo/campos de formulario">
+    <text x="120" y="2080" font-family="Inter" font-size="14" font-weight="700" fill="#A6192E">05</text>
+    <text x="152" y="2080" font-family="Inter" font-size="22" font-weight="700" fill="#101828">Campos de formulario</text>
+    <line x1="120" y1="2096" x2="1320" y2="2096" stroke="#EAECF0" stroke-width="1"/>
+  </g>
+  <g id="ejemplo/campo-default">
+    <text x="120" y="2135.1" font-family="Inter" font-size="14" font-weight="500" fill="#101828">Normal</text>
+    <rect x="120" y="2148" width="220.8" height="48" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+    <text x="136" y="2177.8" font-family="Inter" font-size="16" font-weight="400" fill="#667085">Escribe aquí</text>
+  </g>
+  <g id="ejemplo/campo-focus">
+    <text x="364.8" y="2135.1" font-family="Inter" font-size="14" font-weight="500" fill="#101828">Foco</text>
+    <rect x="361.8" y="2145" width="226.8" height="54" rx="10" fill="none" stroke="#D5E3F5" stroke-width="3"/>
+    <rect x="364.8" y="2148" width="220.8" height="48" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="1.5"/>
+    <text x="380.8" y="2177.8" font-family="Inter" font-size="16" font-weight="400" fill="#101828">Y12</text>
+  </g>
+  <g id="ejemplo/campo-success">
+    <text x="609.6" y="2135.1" font-family="Inter" font-size="14" font-weight="500" fill="#101828">Correcto</text>
+    <rect x="609.6" y="2148" width="220.8" height="48" rx="8" fill="#FFFFFF" stroke="#067647" stroke-width="1.5"/>
+    <text x="625.6" y="2177.8" font-family="Inter" font-size="16" font-weight="400" fill="#101828">Y1234567X</text>
+    <g id="icon/check-circle" transform="translate(794.4 2162) scale(0.833333)" fill="none" stroke="#067647" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9.6"/></g>
+    <text x="609.6" y="2216.7" font-family="Inter" font-size="13" font-weight="400" fill="#067647">Formato correcto</text>
+  </g>
+  <g id="ejemplo/campo-error">
+    <text x="854.4" y="2135.1" font-family="Inter" font-size="14" font-weight="500" fill="#101828">Error</text>
+    <rect x="854.4" y="2148" width="220.8" height="48" rx="8" fill="#FFFFFF" stroke="#B42318" stroke-width="1.5"/>
+    <text x="870.4" y="2177.8" font-family="Inter" font-size="16" font-weight="400" fill="#101828">amina@gmail</text>
+    <g id="icon/alert" transform="translate(1039.2 2162) scale(0.833333)" fill="none" stroke="#B42318" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.3v.4"/></g>
+    <g id="icon/info" transform="translate(854.4 2204) scale(0.666667)" fill="none" stroke="#B42318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.4"/></g>
+    <text x="876.4" y="2216.7" font-family="Inter" font-size="13" font-weight="400" fill="#B42318">Falta el dominio</text>
+  </g>
+  <g id="ejemplo/campo-disabled">
+    <text x="1099.2" y="2135.1" font-family="Inter" font-size="14" font-weight="500" fill="#101828">Deshabilitado</text>
+    <rect x="1099.2" y="2148" width="220.8" height="48" rx="8" fill="#F2F4F7" stroke="#EAECF0" stroke-width="1"/>
+    <text x="1115.2" y="2177.8" font-family="Inter" font-size="16" font-weight="400" fill="#98A2B3">Barcelona</text>
+  </g>
+  <g id="titulo/tarjetas, navegación e iconos">
+    <text x="120" y="2280" font-family="Inter" font-size="14" font-weight="700" fill="#A6192E">06</text>
+    <text x="152" y="2280" font-family="Inter" font-size="22" font-weight="700" fill="#101828">Tarjetas, navegación e iconos</text>
+    <line x1="120" y1="2296" x2="1320" y2="2296" stroke="#EAECF0" stroke-width="1"/>
+  </g>
+  <g id="ejemplo/tarjeta">
+    <rect id="ejemplo/tarjeta/bg" x="120" y="2320" width="282" height="190" rx="12" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+    <g id="icon-tile/fingerprint">
+      <rect x="144" y="2344" width="48" height="48" rx="10" fill="#EEF4FB"/>
+      <g id="icon/fingerprint" transform="translate(156 2356) scale(1)" fill="none" stroke="#1F4E8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a7.5 7.5 0 0 1 14 0"/><path d="M7.5 20c-1-2-1.5-4-1.5-6.5a6 6 0 0 1 12 0"/><path d="M9.5 13.5a2.5 2.5 0 0 1 5 0c0 2.5.3 4.6 1.3 6.5"/><path d="M12 13.5c0 3 .6 5.2 2 7"/><path d="M18 16.5c0 1.2-.1 2.3-.4 3.3"/><path d="M9.5 17c.2 1.4.6 2.6 1.3 3.7"/></g>
+    </g>
+    <text x="144" y="2426" font-family="Inter" font-size="18" font-weight="600" fill="#101828">Tarjeta de trámite</text>
+    <text x="144" y="2452" font-family="Inter" font-size="14" font-weight="400" fill="#475467">Radio 12 · borde 1 px</text>
+    <g id="link/ver-requisitos">
+      <text x="144" y="2491.5" font-family="Inter" font-size="15" font-weight="600" fill="#1F4E8C">Ver requisitos</text>
+      <g id="icon/arrow-right" transform="translate(250.312 2477) scale(0.75)" fill="none" stroke="#1F4E8C" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g>
+    </g>
+  </g>
+  <g id="ejemplo/stepper">
+    <rect x="426" y="2320" width="486" height="190" rx="12" fill="#F5F7FA"/>
+    <text x="450" y="2352" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Indicador de pasos</text>
+    <circle cx="466" cy="2410" r="16" fill="#1F4E8C"/>
+    <g id="icon/check" transform="translate(458 2402) scale(0.666667)" fill="none" stroke="#FFFFFF" stroke-width="3.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></g>
+    <text x="450" y="2452" font-family="Inter" font-size="14" font-weight="600" fill="#101828">Trámite</text>
+    <circle cx="616" cy="2410" r="16" fill="#EEF4FB" stroke="#1F4E8C" stroke-width="2"/>
+    <text x="611.3" y="2415.5" font-family="Inter" font-size="15" font-weight="700" fill="#1F4E8C">2</text>
+    <text x="600" y="2452" font-family="Inter" font-size="14" font-weight="600" fill="#101828">Tus datos</text>
+    <circle cx="766" cy="2410" r="15.5" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+    <text x="761.2" y="2415.5" font-family="Inter" font-size="15" font-weight="600" fill="#667085">3</text>
+    <text x="750" y="2452" font-family="Inter" font-size="14" font-weight="500" fill="#667085">Fecha y hora</text>
+    <text x="450" y="2490" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Hecho · Actual · Pendiente</text>
+  </g>
+  <g id="iconos">
+    <text x="936" y="2344" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Iconos de línea · 24 px · trazo 2 px</text>
+    <g id="icon/search" transform="translate(936 2368) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></g>
+    <g id="icon/pin" transform="translate(984 2368) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></g>
+    <g id="icon/calendar" transform="translate(1032 2368) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g>
+    <g id="icon/clock" transform="translate(1080 2368) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+    <g id="icon/user" transform="translate(1128 2368) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></g>
+    <g id="icon/idcard" transform="translate(1176 2368) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.6-1.4 1.8-2 3.2-2s2.6.6 3.2 2M14.5 10h4M14.5 14h4"/></g>
+    <g id="icon/fingerprint" transform="translate(1224 2368) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a7.5 7.5 0 0 1 14 0"/><path d="M7.5 20c-1-2-1.5-4-1.5-6.5a6 6 0 0 1 12 0"/><path d="M9.5 13.5a2.5 2.5 0 0 1 5 0c0 2.5.3 4.6 1.3 6.5"/><path d="M12 13.5c0 3 .6 5.2 2 7"/><path d="M18 16.5c0 1.2-.1 2.3-.4 3.3"/><path d="M9.5 17c.2 1.4.6 2.6 1.3 3.7"/></g>
+    <g id="icon/doc" transform="translate(1272 2368) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></g>
+    <g id="icon/passport" transform="translate(936 2412) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></g>
+    <g id="icon/receipt" transform="translate(984 2412) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></g>
+    <g id="icon/camera" transform="translate(1032 2412) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l2-3h4l2 3"/><circle cx="12" cy="13.5" r="3.5"/></g>
+    <g id="icon/building" transform="translate(1080 2412) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l8-3 8 3v15M2 21h20M9.5 21v-4h5v4M8 9h2M14 9h2M8 13h2M14 13h2"/></g>
+    <g id="icon/shield" transform="translate(1128 2412) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.6 12l2.4 2.4 4.4-4.6"/></g>
+    <g id="icon/info" transform="translate(1176 2412) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.4"/></g>
+    <g id="icon/alert" transform="translate(1224 2412) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.3v.4"/></g>
+    <g id="icon/check-circle" transform="translate(1272 2412) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9.6"/></g>
+    <g id="icon/download" transform="translate(936 2456) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></g>
+    <g id="icon/printer" transform="translate(984 2456) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></g>
+    <g id="icon/mail" transform="translate(1032 2456) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></g>
+    <g id="icon/phone" transform="translate(1080 2456) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></g>
+    <g id="icon/globe" transform="translate(1128 2456) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.6 5.5 3.6 9s-1.1 6.5-3.6 9c-2.5-2.5-3.6-5.5-3.6-9S9.5 5.5 12 3z"/></g>
+    <g id="icon/help" transform="translate(1176 2456) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.1-2.4 3.7M12 17.3v.4"/></g>
+    <g id="icon/refresh" transform="translate(1224 2456) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.6"/><path d="M20 3.5v5.1h-5.1"/></g>
+    <g id="icon/filter" transform="translate(1272 2456) scale(1)" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7.5V19l-4 2v-8.5z"/></g>
+  </g>
+</svg>

@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1500" viewBox="0 0 1440 1500" fill="none">
+  <title>03 Tus datos – formulario</title>
+  <rect id="frame-bg" x="0" y="0" width="1440" height="1500" fill="#F5F7FA"/>
+  <g id="header">
+    <rect id="bg" x="0" y="0" width="1440" height="80" fill="#FFFFFF"/>
+    <rect id="brand-stripe" x="0" y="0" width="1440" height="4" fill="#A6192E"/>
+    <line x1="0" y1="79.5" x2="1440" y2="79.5" stroke="#EAECF0" stroke-width="1"/>
+    <g id="nav/logo-home">
+      <g id="logo">
+        <g id="logo/mark">
+          <rect x="120" y="24" width="36" height="36" rx="8" fill="#A6192E"/>
+          <rect x="120" y="35" width="36" height="14" fill="#F2B705"/>
+          <rect x="120" y="24" width="36" height="36" rx="8" fill="none" stroke="#A6192E" stroke-width="1"/>
+        </g>
+        <text x="168" y="40" font-family="Inter" font-size="17" font-weight="700" fill="#101828">Cita Previa Extranjería</text>
+        <text x="168" y="57" font-family="Inter" font-size="13" font-weight="400" fill="#475467">Administración Electrónica</text>
+      </g>
+    </g>
+    <g id="nav/main">
+      <g id="nav/idioma">
+        <rect x="1236" y="22" width="84" height="40" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+        <g id="icon/globe" transform="translate(1248 32) scale(0.833333)" fill="none" stroke="#475467" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.6 5.5 3.6 9s-1.1 6.5-3.6 9c-2.5-2.5-3.6-5.5-3.6-9S9.5 5.5 12 3z"/></g>
+        <text x="1274" y="47.5" font-family="Inter" font-size="15" font-weight="600" fill="#101828">ES</text>
+        <g id="icon/chev-down" transform="translate(1296 34) scale(0.666667)" fill="none" stroke="#475467" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+      </g>
+      <g id="nav/ayuda">
+        <text x="1158.94" y="47.5" font-family="Inter" font-size="15" font-weight="500" fill="#101828">Ayuda</text>
+      </g>
+      <g id="nav/anular-cita">
+        <text x="1050" y="47.5" font-family="Inter" font-size="15" font-weight="500" fill="#101828">Anular cita</text>
+      </g>
+      <g id="nav/consultar-mi-cita">
+        <text x="897.047" y="47.5" font-family="Inter" font-size="15" font-weight="500" fill="#101828">Consultar mi cita</text>
+      </g>
+      <g id="nav/pedir-cita">
+        <text x="797.719" y="47.5" font-family="Inter" font-size="15" font-weight="600" fill="#1F4E8C">Pedir cita</text>
+        <rect id="active-indicator" x="797.719" y="77" width="67.3281" height="3" fill="#1F4E8C"/>
+      </g>
+    </g>
+  </g>
+  <g id="stepper">
+    <rect id="bg" x="0" y="80" width="1440" height="76" fill="#FFFFFF"/>
+    <line x1="0" y1="155.5" x2="1440" y2="155.5" stroke="#EAECF0" stroke-width="1"/>
+    <g id="step/1-tramite">
+      <circle cx="136" cy="118" r="16" fill="#1F4E8C"/>
+      <g id="icon/check" transform="translate(128 110) scale(0.666667)" fill="none" stroke="#FFFFFF" stroke-width="3.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></g>
+      <text x="164" y="115" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Paso 1 de 4</text>
+      <text x="164" y="133" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Trámite</text>
+      <line x1="245.125" y1="118" x2="404" y2="118" stroke="#1F4E8C" stroke-width="2"/>
+    </g>
+    <g id="step/2-tus-datos">
+      <circle cx="436" cy="118" r="16" fill="#EEF4FB" stroke="#1F4E8C" stroke-width="2"/>
+      <text x="431.3" y="123.5" font-family="Inter" font-size="15" font-weight="700" fill="#1F4E8C">2</text>
+      <text x="464" y="115" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Paso 2 de 4</text>
+      <text x="464" y="133" font-family="Inter" font-size="15" font-weight="600" fill="#101828">Tus datos</text>
+      <line x1="550.5" y1="118" x2="704" y2="118" stroke="#D0D5DD" stroke-width="2"/>
+    </g>
+    <g id="step/3-fecha-y-hora">
+      <circle cx="736" cy="118" r="15.5" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <text x="731.2" y="123.5" font-family="Inter" font-size="15" font-weight="600" fill="#667085">3</text>
+      <text x="764" y="115" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Paso 3 de 4</text>
+      <text x="764" y="133" font-family="Inter" font-size="15" font-weight="500" fill="#667085">Fecha y hora</text>
+      <line x1="872.875" y1="118" x2="1004" y2="118" stroke="#D0D5DD" stroke-width="2"/>
+    </g>
+    <g id="step/4-confirmacion">
+      <circle cx="1036" cy="118" r="15.5" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <text x="1031" y="123.5" font-family="Inter" font-size="15" font-weight="600" fill="#667085">4</text>
+      <text x="1064" y="115" font-family="Inter" font-size="12" font-weight="500" fill="#667085">Paso 4 de 4</text>
+      <text x="1064" y="133" font-family="Inter" font-size="15" font-weight="500" fill="#667085">Confirmación</text>
+    </g>
+  </g>
+  <g id="link/volver-tramites">
+    <g id="icon/arrow-left" transform="translate(120 187) scale(0.75)" fill="none" stroke="#1F4E8C" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></g>
+    <text x="146" y="201.5" font-family="Inter" font-size="15" font-weight="600" fill="#1F4E8C">Volver a trámites</text>
+  </g>
+  <g id="titulo-pagina">
+    <text x="120" y="254" font-family="Inter" font-size="32" font-weight="700" fill="#101828">Tus datos</text>
+    <text x="120" y="288" font-family="Inter" font-size="16" font-weight="400" fill="#475467">Los usamos solo para identificarte y enviarte el justificante de la cita.</text>
+  </g>
+  <g id="formulario">
+    <rect id="formulario/bg" x="120" y="320" width="792" height="780" rx="12" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+    <g id="seccion/documento">
+      <text x="152" y="366" font-family="Inter" font-size="20" font-weight="600" fill="#101828">Documento de identidad</text>
+      <text x="152" y="396" font-family="Inter" font-size="14" font-weight="500" fill="#101828">Tipo de documento</text>
+      <g id="control-segmentado/tipo-documento">
+        <rect x="152" y="410" width="728" height="48" rx="8" fill="#F5F7FA" stroke="#D0D5DD" stroke-width="1"/>
+        <g id="segmento/nie">
+          <rect x="156" y="414" width="234.667" height="40" rx="6" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="1.5"/>
+          <g id="icon/check" transform="translate(237.021 424) scale(0.75)" fill="none" stroke="#1F4E8C" stroke-width="3.33333" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></g>
+          <text x="267" y="439.5" font-family="Inter" font-size="15" font-weight="600" fill="#1F4E8C">NIE</text>
+        </g>
+        <g id="segmento/pasaporte">
+          <text x="479.6" y="439.5" font-family="Inter" font-size="15" font-weight="500" fill="#475467">Pasaporte</text>
+        </g>
+        <g id="segmento/dni">
+          <text x="745.5" y="439.5" font-family="Inter" font-size="15" font-weight="500" fill="#475467">DNI</text>
+        </g>
+      </g>
+      <g id="input/numero-nie">
+        <text x="152" y="495.1" font-family="Inter" font-size="14" font-weight="500" fill="#101828">Número de NIE</text>
+        <text x="256.469" y="495.1" font-family="Inter" font-size="14" font-weight="500" fill="#B42318">*</text>
+        <rect x="152" y="508" width="352" height="48" rx="8" fill="#FFFFFF" stroke="#067647" stroke-width="1.5"/>
+        <text x="168" y="537.8" font-family="Inter" font-size="16" font-weight="400" fill="#101828">Y1234567X</text>
+        <g id="icon/check-circle" transform="translate(468 522) scale(0.833333)" fill="none" stroke="#067647" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9.6"/></g>
+        <text x="152" y="576.7" font-family="Inter" font-size="13" font-weight="400" fill="#067647">Formato correcto</text>
+      </g>
+      <g id="ayuda-formato">
+        <rect x="528" y="508" width="352" height="76" rx="8" fill="#EEF4FB"/>
+        <g id="icon/idcard" transform="translate(544 522) scale(0.916667)" fill="none" stroke="#1F4E8C" stroke-width="2.18182" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.6-1.4 1.8-2 3.2-2s2.6.6 3.2 2M14.5 10h4M14.5 14h4"/></g>
+        <text x="576" y="536" font-family="Inter" font-size="14" font-weight="600" fill="#1F4E8C">Letra + 7 números + letra</text>
+        <text x="576" y="560" font-family="Inter" font-size="14" font-weight="400" fill="#475467">Ejemplo: X1234567L</text>
+      </g>
+    </g>
+    <line x1="152" y1="620" x2="880" y2="620" stroke="#EAECF0" stroke-width="1"/>
+    <g id="seccion/datos-personales">
+      <text x="152" y="664" font-family="Inter" font-size="20" font-weight="600" fill="#101828">Datos personales</text>
+      <g id="input/nombre">
+        <text x="152" y="699.1" font-family="Inter" font-size="14" font-weight="500" fill="#101828">Nombre y apellidos</text>
+        <text x="285.109" y="699.1" font-family="Inter" font-size="14" font-weight="500" fill="#B42318">*</text>
+        <rect x="152" y="712" width="728" height="48" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+        <text x="168" y="741.8" font-family="Inter" font-size="16" font-weight="400" fill="#101828">Amina Haddad</text>
+      </g>
+      <g id="input/ano-nacimiento">
+        <text x="152" y="791.1" font-family="Inter" font-size="14" font-weight="500" fill="#101828">Año de nacimiento</text>
+        <text x="280.812" y="791.1" font-family="Inter" font-size="14" font-weight="500" fill="#B42318">*</text>
+        <rect x="152" y="804" width="352" height="48" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+        <text x="168" y="833.8" font-family="Inter" font-size="16" font-weight="400" fill="#101828">1994</text>
+      </g>
+      <g id="input/pais-nacionalidad">
+        <text x="528" y="791.1" font-family="Inter" font-size="14" font-weight="500" fill="#101828">País de nacionalidad</text>
+        <text x="669.438" y="791.1" font-family="Inter" font-size="14" font-weight="500" fill="#B42318">*</text>
+        <rect x="528" y="804" width="352" height="48" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+        <text x="544" y="833.8" font-family="Inter" font-size="16" font-weight="400" fill="#101828">Marruecos</text>
+        <g id="icon/chev-down" transform="translate(844 818) scale(0.833333)" fill="none" stroke="#475467" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+      </g>
+    </g>
+    <line x1="152" y1="876" x2="880" y2="876" stroke="#EAECF0" stroke-width="1"/>
+    <g id="seccion/contacto">
+      <text x="152" y="920" font-family="Inter" font-size="20" font-weight="600" fill="#101828">Contacto para el justificante</text>
+      <g id="input/telefono">
+        <text x="152" y="955.1" font-family="Inter" font-size="14" font-weight="500" fill="#101828">Teléfono móvil</text>
+        <rect x="152" y="968" width="352" height="48" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+        <g id="icon/phone" transform="translate(166 982) scale(0.833333)" fill="none" stroke="#667085" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></g>
+        <text x="196" y="997.8" font-family="Inter" font-size="16" font-weight="400" fill="#101828">+34 612 345 678</text>
+      </g>
+      <g id="input/correo">
+        <text x="528" y="955.1" font-family="Inter" font-size="14" font-weight="500" fill="#101828">Correo electrónico</text>
+        <rect x="528" y="968" width="352" height="48" rx="8" fill="#FFFFFF" stroke="#B42318" stroke-width="1.5"/>
+        <g id="icon/mail" transform="translate(542 982) scale(0.833333)" fill="none" stroke="#667085" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></g>
+        <text x="572" y="997.8" font-family="Inter" font-size="16" font-weight="400" fill="#101828">amina.haddad@gmail</text>
+        <g id="icon/alert" transform="translate(844 982) scale(0.833333)" fill="none" stroke="#B42318" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.3v.4"/></g>
+        <g id="icon/info" transform="translate(528 1024) scale(0.666667)" fill="none" stroke="#B42318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.4"/></g>
+        <text x="550" y="1036.7" font-family="Inter" font-size="13" font-weight="400" fill="#B42318">Falta el dominio. Ejemplo: nombre@gmail.com</text>
+      </g>
+    </g>
+  </g>
+  <g id="acciones">
+    <g id="btn/volver">
+      <rect id="container" x="120" y="1132" width="160" height="48" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+      <g id="icon/arrow-left" transform="translate(161.141 1146) scale(0.833333)" fill="none" stroke="#101828" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></g>
+      <text x="189.141" y="1161.8" font-family="Inter" font-size="16" font-weight="600" fill="#101828">Volver</text>
+    </g>
+    <g id="btn/continuar">
+      <rect id="container" x="692" y="1132" width="220" height="48" rx="8" fill="#1F4E8C"/>
+      <text x="749.836" y="1161.8" font-family="Inter" font-size="16" font-weight="600" fill="#FFFFFF">Continuar</text>
+      <g id="icon/arrow-right" transform="translate(834.164 1146) scale(0.833333)" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g>
+    </g>
+    <text x="304" y="1162" font-family="Inter" font-size="14" font-weight="400" fill="#667085">Los campos con * son obligatorios</text>
+  </g>
+  <g id="card/resumen">
+    <rect id="card/resumen/bg" x="936" y="320" width="384" height="228" rx="12" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+    <text x="960" y="364" font-family="Inter" font-size="18" font-weight="600" fill="#101828">Resumen de tu cita</text>
+    <g id="resumen/provincia">
+      <line x1="960" y1="388" x2="1296" y2="388" stroke="#EAECF0" stroke-width="1"/>
+      <g id="icon/pin" transform="translate(960 404) scale(0.833333)" fill="none" stroke="#667085" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></g>
+      <text x="992" y="416" font-family="Inter" font-size="13" font-weight="500" fill="#667085">Provincia</text>
+      <text x="992" y="440" font-family="Inter" font-size="15" font-weight="500" fill="#101828">Barcelona</text>
+      <g id="link/cambiar-provincia">
+        <text x="1239" y="419.1" font-family="Inter" font-size="14" font-weight="600" fill="#1F4E8C">Cambiar</text>
+      </g>
+    </g>
+    <g id="resumen/tramite">
+      <line x1="960" y1="460" x2="1296" y2="460" stroke="#EAECF0" stroke-width="1"/>
+      <g id="icon/fingerprint" transform="translate(960 476) scale(0.833333)" fill="none" stroke="#667085" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a7.5 7.5 0 0 1 14 0"/><path d="M7.5 20c-1-2-1.5-4-1.5-6.5a6 6 0 0 1 12 0"/><path d="M9.5 13.5a2.5 2.5 0 0 1 5 0c0 2.5.3 4.6 1.3 6.5"/><path d="M12 13.5c0 3 .6 5.2 2 7"/><path d="M18 16.5c0 1.2-.1 2.3-.4 3.3"/><path d="M9.5 17c.2 1.4.6 2.6 1.3 3.7"/></g>
+      <text x="992" y="488" font-family="Inter" font-size="13" font-weight="500" fill="#667085">Trámite</text>
+      <text x="992" y="512" font-family="Inter" font-size="15" font-weight="500" fill="#101828">Toma de huella (TIE)</text>
+      <g id="link/cambiar-tramite">
+        <text x="1239" y="491.1" font-family="Inter" font-size="14" font-weight="600" fill="#1F4E8C">Cambiar</text>
+      </g>
+    </g>
+  </g>
+  <g id="card/privacidad">
+    <rect id="card/privacidad/bg" x="936" y="572" width="384" height="120" rx="12" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+    <g id="icon/shield" transform="translate(960 596) scale(1)" fill="none" stroke="#067647" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.6 12l2.4 2.4 4.4-4.6"/></g>
+    <text x="996" y="614" font-family="Inter" font-size="16" font-weight="600" fill="#101828">Tus datos están protegidos</text>
+    <g id="texto">
+      <text x="996" y="640" font-family="Inter" font-size="14" font-weight="400" fill="#475467">Solo se usan para gestionar esta cita.</text>
+      <text x="996" y="661" font-family="Inter" font-size="14" font-weight="400" fill="#475467">Puedes anularla cuando quieras.</text>
+    </g>
+  </g>
+  <g id="footer">
+    <rect id="bg" x="0" y="1268" width="1440" height="232" fill="#0E1B2E"/>
+    <g id="logo">
+      <g id="logo/mark">
+        <rect x="120" y="1316" width="36" height="36" rx="8" fill="#A6192E"/>
+        <rect x="120" y="1327" width="36" height="14" fill="#F2B705"/>
+        <rect x="120" y="1316" width="36" height="36" rx="8" fill="none" stroke="#A6192E" stroke-width="1"/>
+      </g>
+      <text x="168" y="1332" font-family="Inter" font-size="17" font-weight="700" fill="#FFFFFF">Cita Previa Extranjería</text>
+      <text x="168" y="1349" font-family="Inter" font-size="13" font-weight="400" fill="#C2CADB">Administración Electrónica</text>
+    </g>
+    <g id="descripcion">
+      <text x="120" y="1382.5" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Cita previa para trámites de extranjería ante la Policía</text>
+      <text x="120" y="1404.5" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Nacional y las Oficinas de Extranjería.</text>
+    </g>
+    <g id="footer/gestiones">
+      <text x="732" y="1330" font-family="Inter" font-size="14" font-weight="600" fill="#FFFFFF">Gestiones</text>
+      <text x="732" y="1362" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Pedir cita</text>
+      <text x="732" y="1390" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Consultar mi cita</text>
+      <text x="732" y="1418" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Anular cita</text>
+    </g>
+    <g id="footer/ayuda">
+      <text x="936" y="1330" font-family="Inter" font-size="14" font-weight="600" fill="#FFFFFF">Ayuda</text>
+      <text x="936" y="1362" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Preguntas frecuentes</text>
+      <text x="936" y="1390" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Qué documentos llevar</text>
+      <text x="936" y="1418" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Contacto</text>
+    </g>
+    <g id="footer/sitio">
+      <text x="1140" y="1330" font-family="Inter" font-size="14" font-weight="600" fill="#FFFFFF">Sitio</text>
+      <text x="1140" y="1362" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Accesibilidad</text>
+      <text x="1140" y="1390" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Aviso legal</text>
+      <text x="1140" y="1418" font-family="Inter" font-size="14" font-weight="400" fill="#C2CADB">Protección de datos</text>
+    </g>
+    <line x1="120" y1="1448" x2="1320" y2="1448" stroke="#24324A" stroke-width="1"/>
+    <text x="120" y="1478" font-family="Inter" font-size="13" font-weight="400" fill="#8C97AB">Rediseño conceptual · Proyecto académico de comunicación visual · No es un sitio oficial</text>
+    <text x="1185.3" y="1478.7" font-family="Inter" font-size="13" font-weight="400" fill="#8C97AB">Contenido de ejemplo</text>
+  </g>
+</svg>
