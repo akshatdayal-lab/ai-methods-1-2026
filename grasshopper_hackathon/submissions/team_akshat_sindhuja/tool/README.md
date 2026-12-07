@@ -53,6 +53,14 @@ rhinocode list
 rhinocode script rhino/generate_test_model.py
 ```
 
+If `rhinocode list` stays empty (Rhino only connects after `ScriptEditor` has been opened once in that session), start a new Rhino that runs the script directly. This was tested on Windows with Rhino 8; note there are **no** quotes around the script path:
+
+```bash
+"C:\Program Files\Rhino 8\System\Rhino.exe" /nosplash /runscript="_-RunPythonScript C:\path\to\tool\rhino\generate_test_model.py"
+```
+
+If the path contains spaces, this form won't work: open `ScriptEditor` in Rhino and run the file from there instead.
+
 ---
 
 ## Set up the Grasshopper definition
