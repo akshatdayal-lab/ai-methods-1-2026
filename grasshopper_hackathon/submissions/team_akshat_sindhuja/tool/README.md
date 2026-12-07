@@ -147,6 +147,16 @@ Rhino model (layers)                       brief.csv
 - One distance limit for the whole model. Real fire codes vary with use, sprinklers, and one-way vs two-way escape (for example 18 m vs 45 m for offices in England). **This is a design aid, not a fire engineering check.**
 - The brief compares areas per room type. It does not check adjacencies, daylight or shapes.
 
+## Checked in Rhino 8
+
+All three scripts were run inside Rhino 8 (Windows, Python 3) on the test office, with no errors:
+
+| Tool | Result |
+|---|---|
+| Survey | 18 rooms, 16 doors, 3 exits, 2 floors, metres |
+| Quota | Net area 900 m² of 904 m² in the brief. L01 Meeting 1 OVER (42 / 30 m², +40 %), L01 Meeting 2 UNDER (18 / 30 m², −40 %), Phone Booth MISSING 4. Room types OK: 6 of 8 |
+| Scurry | 18 rooms checked, 3 over 25 m, all on L01 (stair is the only exit): Office A 30.1 m, Open Office 29.6 m, Corridor 27.3 m. Heatmap of 3,602 cells |
+
 ## Run the tests (outside Rhino)
 
 From the `tool/` folder:
