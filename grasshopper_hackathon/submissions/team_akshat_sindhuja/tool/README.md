@@ -23,7 +23,8 @@ tool/
 │   ├── quota.py       # area check against the brief
 │   └── scurry.py      # escape distance check
 ├── rhino/
-│   └── generate_test_model.py   # draws a 2-floor test office
+│   ├── generate_test_model.py   # draws a 2-floor test office
+│   └── move_wall.py             # MoveWall: slide a shared wall, every room on it follows
 ├── data/
 │   └── brief.csv      # the client's brief: room_type, count, target_area_m2, tolerance_pct
 ├── tests/
@@ -76,6 +77,17 @@ If `rhinocode list` stays empty (Rhino only connects after `ScriptEditor` has be
 If the path contains spaces, this form won't work: open `ScriptEditor` in Rhino and run the file from there instead.
 
 ---
+
+## Editing walls: MoveWall
+
+Rooms share walls, so moving one outline by hand leaves gaps or overlaps. **MoveWall** moves the wall itself:
+
+1. Run `rhino/move_wall.py` (Rhino 8: `_-RunPythonScript` + the path, or from the ScriptEditor). Better, make an alias once: **Options → Aliases → New**, alias `MW`, macro `! _-RunPythonScript "C:\...\tool\rhino\move_wall.py"`.
+2. **Click a wall** in any view (the Top view is easiest).
+3. **Move the mouse:** the wall slides on an orthogonal guide (perpendicular to the wall), with a red live preview of every room that changes. Snaps work. Or **type a distance** + Enter (negative = the other way).
+4. **Click to place.** Every room sharing that straight wall updates, and rooms meeting it at a T-junction stretch with it. Only that floor changes. **Ctrl+Z** undoes it in one step.
+
+With Survey's Timer running, Quota and Scurry update right after the click. On the test office, slide the L01 wall between Meeting 1 and Meeting 2 two metres west: both become 30 m², and red and orange turn green.
 
 ## Set up the Grasshopper definition
 

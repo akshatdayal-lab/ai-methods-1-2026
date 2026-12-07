@@ -20,6 +20,7 @@ def _load(name, rel):
 quota = _load("quota", "grasshopper/quota.py")
 scurry = _load("scurry", "grasshopper/scurry.py")
 model = _load("model", "rhino/generate_test_model.py")
+movewall = _load("movewall", "rhino/move_wall.py")
 
 
 def shoelace(poly):
@@ -139,6 +140,41 @@ class SimulationTest(unittest.TestCase):
 
     def test_signs_blink_once_a_second(self):
         self.assertEqual([scurry.sign_on(t) for t in (0.0, 0.4, 0.6, 1.0, 1.6)], [True, True, False, True, False])
+
+
+class MoveWallTest(unittest.TestCase):
+    def office(self, level):
+        floor = model.office_layout()[level]
+        return dict((r["name"], [(x, y, floor["z"]) for x, y in r["poly"]]) for r in floor["rooms"])
+
+    def area(self, pts):
+        return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))) / 2
+
+    def test_shared_wall_moves_for_both_rooms(self):
+        polys = self.office(1)                                  # L01: Meeting 1 (42 m2) | Meeting 2 (18 m2) at x = 27
+        hit = movewall.pick_segment(polys, (27.0, 3.0, 3.5), 0.3)
+        self.assertIsNotNone(hit)
+        origin, u, n, lo, hi, moves = movewall.wall_run(polys, hit[0], hit[1], 1e-6)
+        self.assertEqual(sorted(moves), ["L01 Meeting 1", "L01 Meeting 2"])
+        d = -2.0 if n[0] > 0 else 2.0                           # move the wall 2 m west, to x = 25
+        new = movewall.moved(polys, moves, n, d)
+        self.assertAlmostEqual(self.area(new["L01 Meeting 1"]), 30.0)
+        self.assertAlmostEqual(self.area(new["L01 Meeting 2"]), 30.0)
+
+    def test_long_wall_moves_every_room_along_it(self):
+        polys = self.office(0)                                  # corridor wall at y = 6, x 0..30
+        hit = movewall.pick_segment(polys, (12.0, 6.0, 0.0), 0.3)
+        origin, u, n, lo, hi, moves = movewall.wall_run(polys, hit[0], hit[1], 1e-6)
+        self.assertEqual(len(moves), 5)                         # 2 offices, 2 meeting rooms, corridor
+        self.assertAlmostEqual(hi - lo, 30.0)
+        self.assertIn("L00 Corridor", moves)
+
+    def test_other_floor_is_not_touched(self):
+        polys = self.office(0)
+        polys.update(self.office(1))
+        hit = movewall.pick_segment(polys, (27.0, 3.0, 3.5), 0.3)
+        moves = movewall.wall_run(polys, hit[0], hit[1], 1e-6)[5]
+        self.assertTrue(all(k.startswith("L01") for k in moves))
 
 
 if __name__ == "__main__":
