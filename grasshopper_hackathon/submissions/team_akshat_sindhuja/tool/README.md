@@ -24,9 +24,17 @@ tool/
 │   └── termite_fire_escape.py      # escape distance check
 ├── rhino/
 │   ├── generate_test_model.py   # draws a 2-floor test office
-│   └── move_wall.py             # MoveWall: slide a shared wall, every room on it follows
+│   ├── move_wall.py             # MoveWall: slide a shared wall, every room on it follows
+│   ├── termite_trace.py         # Termite Trace: makes the Termite layers from a plain CAD plan
+│   └── trace_3dm.py             # Termite Trace on a .3dm file, outside Rhino (rhino3dm)
 ├── data/
-│   └── brief.csv      # the client's brief: room_type, count, target_area_m2, tolerance_pct
+│   ├── brief.csv                # the test office brief: room_type, count, target_area_m2, tolerance_pct
+│   ├── brief_template.csv       # blank brief to fill in for a new plan
+│   └── project_questionnaire.csv  # questions to answer before testing a new plan
+├── templates/
+│   ├── termite_template.3dm     # Rhino file with the Termite layers and a floor plate per floor
+│   ├── termite_template.dxf     # the same for AutoCAD (Save As DWG); rooms on ROOM-<Type>
+│   └── make_templates.py        # rebuilds both
 ├── tests/
 │   └── test_tools.py  # tests of the logic, outside Rhino
 └── preview/           # images for the README and slides
@@ -78,6 +86,31 @@ If the path contains spaces, this form won't work: open `ScriptEditor` in Rhino 
 
 ---
 
+## Testing a new plan
+
+1. **Fill in** `data/project_questionnaire.csv` (units, floor height, fire code limit, where the exits are) and `data/brief_template.csv` (one row per room type). Both open in Excel; save as **CSV UTF-8**.
+2. **Get the plan into Termite layers**, one of three ways:
+   - **Draw it** in `templates/termite_template.3dm` (or `.dxf` in AutoCAD): replace the floor-plate rectangles, trace rooms on the `ROOM::<Type>` sublayers, add `DOOR` and `EXIT` points.
+   - **Let Termite Trace make the layers** (below) from an imported DWG/DXF.
+   - Name your own layers `ROOM::<Type>` (or `ROOM-<Type>` in a DWG), `DOOR`, `EXIT`, `FLOORPLATE`.
+3. Open the Grasshopper definition, point Termite Area's `brief_path` at your brief, set `max_distance` from the questionnaire.
+
+## Termite Trace: let Termite make the layers
+
+A DWG plan is loose wall lines plus room-name texts. **Termite Trace** turns one floor of it into Termite layers:
+
+1. Import the DWG/DXF into Rhino. Run `rhino/termite_trace.py` (alias `TT`: `! _-RunPythonScript "C:\...\tool\rhino\termite_trace.py"`).
+2. **Window-select one floor**: its wall lines and room labels (furniture can come along; hatches, blocks and dimensions are skipped). Set `Floor` (0 = ground), `FloorHeight_m` and `MaxDoor_m`, press Enter.
+3. Trace draws every **labelled** space as a closed outline on `ROOM::<Type>` (the type comes from the label: "Master Bedroom 17'-4½" x 13'-6"" → `Bedroom`), puts a `DOOR` point where two spaces meet in an opening, `EXIT` points where the ground floor opens to the outside, on ground-floor verandahs/terraces and at `UP`/`DN`/`STAIR`/`EXIT` texts, and the floor outline on `FLOORPLATE`. Unlabelled spaces that link rooms become `Circulation`.
+4. **Units check:** if the label sizes say the drawing is in inches but the file says millimetres (a common DWG import problem), Trace offers to fix the file units.
+5. Repeat for each floor. Then fix by hand what Trace got wrong (see its notes in the command line): add missing `DOOR` points, split merged rooms, delete scraps.
+
+Outside Rhino (batch, or to check a file): `python rhino/trace_3dm.py plan.3dm out.3dm --units inches --layers 0 --floor "Ground:0:x0,y0,x1,y1" --floor "First:1:..."` writes a Termite-ready `out.3dm` in metres and `out_brief.csv`, a starting brief from the labels.
+
+How it works: the floor is rasterised into 5 cm cells; wall lines block cells. Openings up to `MaxDoor_m` are closed by growing the walls, each room label floods its space, small rooms (toilets, stores) get a seed at their label, then all spaces grow back at the same pace into doorways and corners. Where two spaces meet there is a door. X symbols across voids and lifts are ignored, door leaves are removed where the swing arc is drawn, and outlines are traced from the cells and simplified.
+
+---
+
 ## Editing walls: MoveWall
 
 Rooms share walls, so moving one outline by hand leaves gaps or overlaps. **MoveWall** moves the wall itself:
@@ -99,7 +132,7 @@ Make three script components: Rhino 8: **Maths > Script > Python 3 Script**. Rhi
 
 | Inputs (all optional) | Outputs |
 |---|---|
-| `refresh`, `room_layer`, `door_layer`, `exit_layer` | `rooms`, `room_types`, `room_names`, `room_floors`, `doors`, `exits`, `unit_scale`, `log` |
+| `refresh`, `room_layer`, `door_layer`, `exit_layer`, `plate_layer` | `rooms`, `room_types`, `room_names`, `room_floors`, `doors`, `exits`, `floorplates`, `unit_scale`, `log` |
 
 **Live updates:** Survey reads the Rhino document, but Grasshopper does not know when you edit Rhino objects. Add a **Timer** (Params > Util > Timer), set it to 500 ms, and drag its wire onto Survey. Now every change in Rhino shows up within half a second.
 
@@ -115,6 +148,7 @@ Make three script components: Rhino 8: **Maths > Script > Python 3 Script**. Rhi
 | `export` | Item / bool | a **Button**: writes the report |
 | `report_path` | Item / str | optional, default `area_report.csv` next to the `.gh` file |
 | `escape_m`, `escape_status`, `walk_s` | List | optional: Termite Fire Escape's outputs of the same names. They add escape distance, escape status and walking time per room to the export |
+| `floorplates` | List / Curve | optional: Survey `floorplates`. Adds gross area per floor and **net-to-gross efficiency** to the summary and the export |
 
 Outputs: `fills`, `colours`, `label_pts`, `labels`, `room_report`, `type_report`, `summary`, `log`.
 
@@ -185,6 +219,7 @@ Rhino model (layers)                       brief.csv
 - Each floor is checked on its own: stairs count as exits, travel down the stair is not measured.
 - One distance limit for the whole model. Real fire codes vary with use, sprinklers, and one-way vs two-way escape (for example 18 m vs 45 m for offices in England). **This is a design aid, not a fire engineering check.**
 - The brief compares areas per room type. It does not check adjacencies, daylight or shapes.
+- **Termite Trace** needs room labels and walls drawn as lines; on a real house plan (3 floors, 41 labelled spaces) it placed every labelled room, but small rooms split by shower or counter lines came out too small, open-plan spaces merge into one room, and doorways drawn as closed lines (no swing arc) give no `DOOR` point. Check its result and fix it by hand before trusting the numbers.
 
 ## Checked in Rhino 8
 

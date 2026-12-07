@@ -118,7 +118,7 @@ def _room_polys(doc, tol):
         if obj.IsDeleted or obj.IsLocked or not obj.Visible:
             continue
         path = doc.Layers[obj.Attributes.LayerIndex].FullPath.lower()
-        if not (path == root or path.startswith(root + "::")):
+        if not (path == root or any(path.startswith(root + sep) for sep in ("::", "-", "_", " ", "$"))):
             continue
         crv = obj.Geometry
         if not isinstance(crv, Rhino.Geometry.Curve) or not crv.IsClosed:

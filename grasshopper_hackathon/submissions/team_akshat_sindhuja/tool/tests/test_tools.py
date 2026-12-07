@@ -21,6 +21,7 @@ area = _load("termite_area", "grasshopper/termite_area.py")
 fire_escape = _load("termite_fire_escape", "grasshopper/termite_fire_escape.py")
 model = _load("model", "rhino/generate_test_model.py")
 movewall = _load("movewall", "rhino/move_wall.py")
+trace = _load("termite_trace", "rhino/termite_trace.py")
 
 
 def shoelace(poly):
@@ -196,6 +197,81 @@ class ExportTest(unittest.TestCase):
         rows, types, summary = area.check_rooms([{"name": "A", "type": "Office", "floor": "L00", "area": 60.0}], brief)
         text = area.report_csv(rows, types, summary)
         self.assertNotIn("escape", text)
+
+
+class BriefAndFloorplateTest(unittest.TestCase):
+    def test_brief_template_comments_and_notes_are_ignored(self):
+        brief, problems = area.parse_brief([
+            "room_type,count,target_area_m2,tolerance_pct,notes",
+            "# fill in one row per room type",
+            "Office,4,60,10,cellular offices",
+            "#Example,1,1,1,"])
+        self.assertEqual(problems, [])
+        self.assertEqual(list(brief), ["office"])
+
+    def test_the_shipped_brief_template_reads(self):
+        brief, problems = area.load_brief(os.path.join(ROOT, "data", "brief_template.csv"))
+        self.assertEqual(problems, [])
+        self.assertGreater(len(brief), 3)
+
+    def test_net_to_gross(self):
+        rows, types, s = area.check_rooms([{"name": "A", "type": "Office", "floor": "L00", "area": 300.0}],
+                                          {"office": {"type": "Office", "count": 1, "target": 300.0, "tol": 10.0}})
+        area.add_floorplates(s, [("L00", 400.0)])
+        self.assertAlmostEqual(s["efficiency"], 75.0)
+        self.assertIn("NET:GROSS  75 %", area.fmt_summary(s))
+        self.assertIn("net_to_gross_pct,75.00", area.report_csv(rows, types, s))
+
+
+class TraceTest(unittest.TestCase):
+    """Termite Trace: rooms, doors and exits from loose wall lines and room labels."""
+    # a 7 x 3 m box, a partition at x = 4 with a 0.9 m door, an opening in the left wall
+    SEGS = [(0, 0, 7, 0), (7, 0, 7, 3), (7, 3, 0, 3), (0, 3, 0, 2), (0, 1, 0, 0),
+            (4, 0, 4, 1.0), (4, 1.9, 4, 3)]
+
+    def test_labels(self):
+        name, rtype, a, is_room, _ = trace.parse_label("Master Bedroom\r\n17'-4 1/2\" x 13'-6\"")
+        self.assertEqual((name, rtype, is_room), ("Master Bedroom", "Bedroom", True))
+        self.assertAlmostEqual(a, (17 * 12 + 4.5) * (13 * 12 + 6) * 0.0254 ** 2, places=3)
+        self.assertTrue(trace.parse_label("UP")[4])
+        for text in ("TV Unit", "Living Room\nBelow", "Lift\n5'-6\" x 5'-6\"", "+2'-0\" lvl"):
+            self.assertFalse(trace.parse_label(text)[3], text)
+        self.assertEqual(trace.parse_label("Studio\n3.5 x 4")[1:4], ("Studio", 14.0, True))
+
+    def test_two_rooms_a_door_and_an_exit(self):
+        res = trace.trace_floor(self.SEGS, [(1, 1.5, "Office"), (5, 1.5, "Meeting")])
+        areas = dict((r["name"], r["area"]) for r in res["rooms"])
+        self.assertAlmostEqual(areas["Office"], 4 * 3, delta=0.6)
+        self.assertAlmostEqual(areas["Meeting"], 3 * 3, delta=0.6)
+        self.assertEqual(len(res["doors"]), 1)
+        self.assertAlmostEqual(res["doors"][0][0], 4.0, delta=0.1)
+        self.assertAlmostEqual(res["doors"][0][1], 1.45, delta=0.1)
+        self.assertEqual(len(res["exits"]), 1)          # the opening in the outside wall
+        self.assertAlmostEqual(res["exits"][0][0], 0.0, delta=0.1)
+        self.assertAlmostEqual(abs(trace.poly_area(res["plate"])), 21.0, delta=0.6)
+
+    def test_upper_floor_openings_are_not_exits_but_the_stair_is(self):
+        res = trace.trace_floor(self.SEGS, [(1, 1.5, "Office"), (5, 1.5, "Meeting"), (6, 2, "UP")], ground=False)
+        self.assertEqual(res["exits"], [(6, 2)])
+
+    def test_void_cross_does_not_split_the_room(self):
+        segs = self.SEGS + [(4.5, 0.5, 6.5, 2.5), (4.5, 2.5, 6.5, 0.5)]
+        res = trace.trace_floor(segs, [(1, 1.5, "Office"), (5, 1.5, "Meeting")])
+        self.assertAlmostEqual(dict((r["name"], r["area"]) for r in res["rooms"])["Meeting"], 9.0, delta=0.6)
+
+    def test_door_leaf_is_removed_so_the_door_opens(self):
+        closed = [(0, 0, 7, 0), (7, 0, 7, 3), (7, 3, 0, 3), (0, 3, 0, 0), (4, 0, 4, 1.0), (4, 1.9, 4, 3),
+                  (4, 1.0, 4, 1.9)]           # the leaf drawn shut across the opening, hinge at (4, 1)
+        shut = trace.trace_floor(closed, [(1, 1.5, "Office"), (5, 1.5, "Meeting")])
+        self.assertEqual(len(shut["doors"]), 0)         # without the swing the door is a wall
+        res = trace.trace_floor(closed, [(1, 1.5, "Office"), (5, 1.5, "Meeting")], swings=[(4, 1.0, 0.9, [(4, 1.9), (4.9, 1.0)])])
+        self.assertEqual(len(res["doors"]), 1)
+
+    def test_units_from_labels(self):
+        inch2 = 0.0254 ** 2
+        self.assertEqual(trace.guess_unit([(20.0, 20.0 / inch2), (5.0, 5.2 / inch2)])[1], "inches")
+        self.assertEqual(trace.guess_unit([(20.0, 20e6)])[1], "millimetres")
+        self.assertIsNone(trace.guess_unit([]))
 
 
 if __name__ == "__main__":

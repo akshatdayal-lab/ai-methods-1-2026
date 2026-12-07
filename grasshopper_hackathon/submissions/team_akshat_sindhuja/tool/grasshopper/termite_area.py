@@ -5,7 +5,8 @@ Takes the rooms from Survey, measures them, compares them with brief.csv and
 colours every room: green = within tolerance, red = bigger than the brief allows,
 orange = smaller than the brief, grey = room type not in the brief. Brief types with no rooms are listed as MISSING.
 
-brief.csv columns:  room_type, count, target_area_m2, tolerance_pct
+brief.csv columns:  room_type, count, target_area_m2, tolerance_pct  (more columns, such as notes, are
+ignored; lines starting with # are comments). data/brief_template.csv is a blank one to fill in.
 
 Grasshopper Python script component (Rhino 8 Script/Python 3, or Rhino 7 GhPython).
 INPUTS
@@ -21,6 +22,7 @@ INPUTS
   escape_m     list of float   optional, from Termite Fire Escape: worst walking distance to an exit per room (m)
   escape_status list of str    optional, from Termite Fire Escape: OK / TOO FAR / NO ROUTE per room
   walk_s       list of float   optional, from Termite Fire Escape: walking time to the exit per room (s)
+  floorplates  list of Curve   optional, from Survey: slab outline per floor -> gross area and net:gross
 OUTPUTS
   fills        list of Brep    filled rooms  -> Custom Preview "Geometry"
   colours      list of Colour  status colours -> Custom Preview "Material"
@@ -48,18 +50,18 @@ STATUS_COLOURS = {
 # (no Rhino imports: tested outside Rhino in tests/test_tools.py)
 
 def norm(text):
-    return " ".join(str(text).strip().lower().split())
+    return " ".join(str(text).replace("_", " ").strip().lower().split())
 
 
 def parse_brief(lines, default_tol=10.0):
     """Parse brief CSV lines into {normalised type: row dict}."""
     import csv
     brief, problems = {}, []
-    reader = csv.DictReader([l for l in lines if l.strip()])
+    reader = csv.DictReader([l for l in lines if l.strip() and not l.lstrip().startswith("#")])
     for i, row in enumerate(reader, start=2):
-        row = dict((norm(k), (v or "").strip()) for k, v in row.items() if k)
+        row = dict((" ".join(k.strip().lower().split()), (v or "").strip()) for k, v in row.items() if k)
         rtype = row.get("room_type", "")
-        if not rtype:
+        if not rtype or rtype.startswith("#"):
             continue
         try:
             count = int(float(row.get("count") or 0))
@@ -145,6 +147,20 @@ def check_rooms(rooms, brief):
     return room_rows, type_rows, summary
 
 
+def add_floorplates(summary, plates):
+    """plates: list of (floor label, gross area m2). Adds gross area and net-to-gross efficiency
+    (net room area / gross floor plate area) per floor and in total."""
+    gross = {}
+    for fl, a in plates:
+        gross[fl] = gross.get(fl, 0.0) + a
+    summary["gross_per_floor"] = gross
+    summary["gross_area"] = sum(gross.values())
+    summary["efficiency"] = (summary["net_area"] / summary["gross_area"] * 100.0) if summary["gross_area"] else None
+    summary["efficiency_per_floor"] = dict(
+        (fl, summary["per_floor"].get(fl, 0.0) / g * 100.0) for fl, g in gross.items() if g)
+    return summary
+
+
 def fmt_room(r):
     tgt = "-" if r["target"] is None else "%.1f" % r["target"]
     diff = "" if r["diff_pct"] is None else " (%+.0f%%)" % r["diff_pct"]
@@ -160,6 +176,10 @@ def fmt_summary(s):
     lines = ["NET AREA  %.1f m2 of %.1f m2 in brief (%+.1f m2)" % (s["net_area"], s["target_area"], s["net_area"] - s["target_area"])]
     for fl in sorted(s["per_floor"]):
         lines.append("  %s  %.1f m2" % (fl, s["per_floor"][fl]))
+    if s.get("gross_area"):
+        lines.append("GROSS AREA  %.1f m2 (floor plates)   NET:GROSS  %.0f %%" % (s["gross_area"], s["efficiency"]))
+        for fl in sorted(s["gross_per_floor"]):
+            lines.append("  %s  %.1f m2 gross, %.0f %% net" % (fl, s["gross_per_floor"][fl], s["efficiency_per_floor"].get(fl, 0.0)))
     lines.append("ROOMS  " + ", ".join("%s %d" % (k, v) for k, v in sorted(s["status_counts"].items())))
     lines.append("ROOM TYPES OK  %d of %d" % (s["types_ok"], s["types_total"]))
     return "\n".join(lines)
@@ -189,6 +209,11 @@ def report_csv(room_rows, type_rows, summary):
     out += [[], ["SUMMARY"], ["net_area_m2", summary["net_area"]], ["brief_area_m2", summary["target_area"]]]
     for fl in sorted(summary["per_floor"]):
         out.append(["area_" + fl + "_m2", summary["per_floor"][fl]])
+    if summary.get("gross_area"):
+        out.append(["gross_area_m2", summary["gross_area"]])
+        out.append(["net_to_gross_pct", summary["efficiency"]])
+        for fl in sorted(summary["gross_per_floor"]):
+            out.append(["gross_" + fl + "_m2", summary["gross_per_floor"][fl]])
     if esc:
         out.append(["rooms_over_travel_limit", len([r for r in room_rows if r.get("escape_status") not in (None, "", "OK")])])
         known = [r["escape_m"] for r in room_rows if isinstance(r.get("escape_m"), (int, float))]
@@ -214,6 +239,7 @@ if "ghenv" in globals():
     unit_scale, brief_path, default_tol = _g.get("unit_scale"), _g.get("brief_path"), _g.get("default_tol")
     export, report_path = _g.get("export"), _g.get("report_path")
     escape_m, escape_status, walk_s = _g.get("escape_m"), _g.get("escape_status"), _g.get("walk_s")
+    floorplates = _g.get("floorplates") or []
 
     def _nth(seq, i):
         """Item i of an optional list from Termite Fire Escape (same order as Survey's rooms), or None."""
@@ -259,7 +285,11 @@ if "ghenv" in globals():
         brief, problems = load_brief(bp, tol_default)
         notes += problems
         elevs = [float(z) for z in room_floors] if room_floors else [0.0] * len(rooms)
-        fl = floor_labels(elevs, tol=0.01 / scale)
+        plate_amps = [(c, rg.AreaMassProperties.Compute(c)) for c in floorplates if c is not None]
+        plate_amps = [(c, a) for c, a in plate_amps if a is not None]
+        plate_z = [round(c.GetBoundingBox(True).Min.Z, 3) for c, _ in plate_amps]
+        fl_all = floor_labels(elevs + plate_z, tol=0.01 / scale)
+        fl, plate_fl = fl_all[:len(elevs)], fl_all[len(elevs):]
         data, geo = [], []
         rtol = Rhino.RhinoDoc.ActiveDoc.ModelAbsoluteTolerance
         for i, crv in enumerate(rooms):
@@ -275,6 +305,8 @@ if "ghenv" in globals():
             geo.append((crv, amp.Centroid))
 
         room_rows, type_rows, s = check_rooms(data, brief)
+        if plate_amps:
+            add_floorplates(s, [(f, a.Area * scale * scale) for f, (_, a) in zip(plate_fl, plate_amps)])
         for row, (crv, c) in zip(room_rows, geo):
             breps = rg.Brep.CreatePlanarBreps(crv, rtol)
             if breps:

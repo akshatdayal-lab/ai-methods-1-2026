@@ -5,6 +5,9 @@ Reads the active Rhino document by layer, so you never have to "Set multiple cur
   ROOM::<Type>  closed planar curves  -> rooms, the sublayer name is the room type
   DOOR          points (or curves / blocks: their centre is used)
   EXIT          points (or curves / blocks)
+  FLOORPLATE    closed planar curves -> the slab outline of each floor (optional; gives gross area)
+A flat layer name also works for rooms, e.g. ROOM-Office or ROOM_Office (layers from a DWG/DXF,
+where "::" is not allowed).
 The object name is used as the room name (optional).
 
 Grasshopper Python script component (Rhino 8 Script/Python 3, or Rhino 7 GhPython).
@@ -13,6 +16,7 @@ INPUTS
   room_layer   str            default "ROOM"
   door_layer   str            default "DOOR"
   exit_layer   str            default "EXIT"
+  plate_layer  str            default "FLOORPLATE"
 OUTPUTS
   rooms        list of Curve  room outlines
   room_types   list of str
@@ -20,6 +24,7 @@ OUTPUTS
   room_floors  list of float  floor elevation (lowest Z of each outline, in model units)
   doors        list of Point3d
   exits        list of Point3d
+  floorplates  list of Curve  slab outlines (one per floor) -> Termite Area "floorplates"
   unit_scale   float          metres per model unit (1.0 for metres, 0.001 for mm)
   log          str
 """
@@ -42,10 +47,25 @@ def _point_of(obj):
     return _centre(obj.Geometry)
 
 
-def read_model(doc, room_root, door_root, exit_root):
-    rooms, types, names, floors, doors, exits, notes = [], [], [], [], [], [], []
+ROOM_SEPARATORS = ("::", "-", "_", " ", "$")
+
+
+def room_type_of(path, root):
+    """'ROOM::Office' -> 'Office', 'ROOM-Meeting' -> 'Meeting', 'ROOM' -> '' ; None if not a room layer."""
+    pl, rl = path.lower(), root.lower()
+    if pl == rl:
+        return ""
+    for sep in ROOM_SEPARATORS:
+        if pl.startswith(rl + sep):
+            rest = path[len(root) + len(sep):]
+            return rest.split("::")[-1].strip() if rest.strip() else ""
+    return None
+
+
+def read_model(doc, room_root, door_root, exit_root, plate_root="FLOORPLATE"):
+    rooms, types, names, floors, doors, exits, plates, notes = [], [], [], [], [], [], [], []
     tol = doc.ModelAbsoluteTolerance
-    room_root_l, door_l, exit_l = room_root.lower(), door_root.lower(), exit_root.lower()
+    door_l, exit_l, plate_l = door_root.lower(), exit_root.lower(), plate_root.lower()
     counter = {}
 
     for obj in doc.Objects:
@@ -57,14 +77,21 @@ def read_model(doc, room_root, door_root, exit_root):
         path = layer.FullPath
         path_l = path.lower()
 
-        if path_l == room_root_l or path_l.startswith(room_root_l + "::"):
+        rtype = room_type_of(path, room_root)
+        if path_l.split("::")[0] == plate_l:
+            crv = obj.Geometry
+            if isinstance(crv, rg.Curve) and crv.IsClosed and crv.IsPlanar(tol):
+                plates.append(crv.DuplicateCurve())
+            elif isinstance(crv, rg.Curve):
+                notes.append("Skipped an open or non-planar curve on " + path)
+        elif rtype is not None:
             crv = obj.Geometry
             if not isinstance(crv, rg.Curve):
                 continue
             if not crv.IsClosed or not crv.IsPlanar(tol):
                 notes.append("Skipped an open or non-planar curve on " + path)
                 continue
-            rtype = path.split("::")[-1] if "::" in path else (obj.Attributes.Name or "Unassigned")
+            rtype = rtype or obj.Attributes.Name or "Unassigned"
             counter[rtype] = counter.get(rtype, 0) + 1
             name = obj.Attributes.Name or "%s %d" % (rtype, counter[rtype])
             rooms.append(crv.DuplicateCurve())
@@ -78,9 +105,9 @@ def read_model(doc, room_root, door_root, exit_root):
             (doors if path_l.split("::")[0] == door_l else exits).append(pt)
 
     scale = Rhino.RhinoMath.UnitScale(doc.ModelUnitSystem, Rhino.UnitSystem.Meters)
-    notes.insert(0, "%d rooms, %d doors, %d exits, %d floor(s), units: %s" % (
-        len(rooms), len(doors), len(exits), len(set(floors)), doc.ModelUnitSystem))
-    return rooms, types, names, floors, doors, exits, scale, "\n".join(notes)
+    notes.insert(0, "%d rooms, %d doors, %d exits, %d floor(s), %d floor plate(s), units: %s" % (
+        len(rooms), len(doors), len(exits), len(set(floors)), len(plates), doc.ModelUnitSystem))
+    return rooms, types, names, floors, doors, exits, plates, scale, "\n".join(notes)
 
 
 NAME = "Survey"
@@ -90,9 +117,10 @@ except Exception:
     pass
 
 _doc = Rhino.RhinoDoc.ActiveDoc
-rooms, room_types, room_names, room_floors, doors, exits, unit_scale, log = read_model(
+rooms, room_types, room_names, room_floors, doors, exits, floorplates, unit_scale, log = read_model(
     _doc,
     globals().get("room_layer") or "ROOM",
     globals().get("door_layer") or "DOOR",
     globals().get("exit_layer") or "EXIT",
+    globals().get("plate_layer") or "FLOORPLATE",
 )
