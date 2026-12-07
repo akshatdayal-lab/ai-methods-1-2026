@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Team** | Akshat, Sindhuja |
+| **Team** | Akshat, Sindhuja Davuluri |
 | **Topic** | _to be decided_ |
 | **Repository** | _link once created_ |
 
