@@ -1,5 +1,5 @@
 """
-TERMITE | SCURRY  -  escape distance checker
+TERMITE | FIRE ESCAPE  -  escape distance checker
 
 For every room, finds the point that is furthest (by walking) from an exit,
 draws its escape route and flags the room if the route is longer than the limit.
@@ -36,15 +36,15 @@ OUTPUTS
   sign_pts      list of Point3d -> Text Tag 3D with sign_labels
   sign_labels   list of str     "EXIT"
   clock         str             simulation time -> Panel
-  escape_m      list of float   worst walking distance to an exit per room, in metres (-1 = no route) -> Quota
-  escape_status list of str     OK / TOO FAR / NO ROUTE / NO EXIT ON FLOOR per room -> Quota
-  walk_s        list of float   walking time to the exit per room, in seconds (-1 = no route) -> Quota
+  escape_m      list of float   worst walking distance to an exit per room, in metres (-1 = no route) -> Termite Area
+  escape_status list of str     OK / TOO FAR / NO ROUTE / NO EXIT ON FLOOR per room -> Termite Area
+  walk_s        list of float   walking time to the exit per room, in seconds (-1 = no route) -> Termite Area
   log           str
 """
 import heapq
 import math
 
-NAME = "Scurry"
+NAME = "Termite Fire Escape"
 
 
 # ---------------------------------------------------------------- pure logic
@@ -344,7 +344,7 @@ if "ghenv" in globals():
         epts = [(p.X, p.Y, p.Z) for p in exits]
         # the walking grid only changes with the geometry: cache it, so animation frames stay fast
         key = repr((rdata, dpts, epts, limit_m, cell_m, door_m, scale))
-        cache = _sticky.get("termite_scurry")
+        cache = _sticky.get("termite_fire_escape")
         fresh = not (cache and cache[0] == key)
         if fresh:
             res = escape_analysis(rdata, dpts, epts,
@@ -366,7 +366,7 @@ if "ghenv" in globals():
         if fresh:
             mesh.Normals.ComputeNormals()
             heatmap = mesh
-            _sticky["termite_scurry"] = (key, res, heatmap)
+            _sticky["termite_fire_escape"] = (key, res, heatmap)
 
         for r in res["rooms"]:
             colours.append(sd.Color.FromArgb(*STATUS_COLOURS.get(r["status"], (60, 60, 60))))
@@ -409,7 +409,7 @@ if "ghenv" in globals():
         report = [ln + " | walk %.0f s" % (r["worst"] / speed) if r["worst"] is not None else ln
                   for ln, r in zip(report, res["rooms"])]
 
-        # per room, in Survey's order, for Quota's Excel export
+        # per room, in Survey's order, for Termite Area's Excel export
         for r in res["rooms"]:
             ok = r["worst"] is not None
             escape_m.append(round(r["worst"] * scale, 2) if ok else -1.0)

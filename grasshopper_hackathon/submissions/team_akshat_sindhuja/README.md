@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Team** | Akshat Dayal, Sindhuja Davuluri |
-| **Tool** | **Termite**: live area check against the brief (Quota) and escape distance check (Scurry). See [`tool/`](tool/README.md) |
+| **Tool** | **Termite**: live area check against the brief (Termite Area) and escape distance check (Termite Fire Escape). See [`tool/`](tool/README.md) |
 | **Platform** | Rhino / Grasshopper |
 | **Tool repository** | _link once created_ |
 | **Presentation** | _link_ |
@@ -14,8 +14,8 @@
 
 Keep two office checks live while designing, instead of redoing them by hand before each deadline:
 
-- **Quota:** do the rooms match the client's brief (areas and counts)?
-- **Scurry:** can everyone reach an exit within the travel distance limit?
+- **Termite Area:** do the rooms match the client's brief (areas and counts)?
+- **Termite Fire Escape:** can everyone reach an exit within the travel distance limit?
 
 ## System architecture
 

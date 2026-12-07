@@ -1,5 +1,5 @@
 """
-Tests for the pure logic of Quota and Scurry, run outside Rhino:
+Tests for the pure logic of Termite Area and Termite Fire Escape, run outside Rhino:
     python -m unittest discover -s tests -v      (from the tool/ folder)
 """
 import importlib.util
@@ -17,8 +17,8 @@ def _load(name, rel):
     return mod
 
 
-quota = _load("quota", "grasshopper/quota.py")
-scurry = _load("scurry", "grasshopper/scurry.py")
+area = _load("termite_area", "grasshopper/termite_area.py")
+fire_escape = _load("termite_fire_escape", "grasshopper/termite_fire_escape.py")
 model = _load("model", "rhino/generate_test_model.py")
 movewall = _load("movewall", "rhino/move_wall.py")
 
@@ -39,15 +39,15 @@ def all_points(key):
     return [(x, y, f["z"]) for f in model.office_layout() for x, y in f[key]]
 
 
-class QuotaTest(unittest.TestCase):
+class TermiteAreaTest(unittest.TestCase):
     def setUp(self):
-        self.brief, problems = quota.load_brief(os.path.join(ROOT, "data", "brief.csv"))
+        self.brief, problems = area.load_brief(os.path.join(ROOT, "data", "brief.csv"))
         self.assertEqual(problems, [])
         rooms = flat_rooms()
-        floors = quota.floor_labels([r["z"] for r in rooms])
+        floors = area.floor_labels([r["z"] for r in rooms])
         data = [{"name": r["name"], "type": r["type"], "floor": fl, "area": shoelace(r["poly"])}
                 for r, fl in zip(rooms, floors)]
-        self.rows, self.types, self.summary = quota.check_rooms(data, self.brief)
+        self.rows, self.types, self.summary = area.check_rooms(data, self.brief)
 
     def status(self, name):
         return [r["status"] for r in self.rows if r["name"] == name][0]
@@ -67,24 +67,24 @@ class QuotaTest(unittest.TestCase):
     def test_totals(self):
         self.assertAlmostEqual(self.summary["net_area"], 900.0)
         self.assertAlmostEqual(self.summary["per_floor"]["L00"], 450.0)
-        csv_text = quota.report_csv(self.rows, self.types, self.summary)
+        csv_text = area.report_csv(self.rows, self.types, self.summary)
         self.assertIn("L01 Meeting 2", csv_text)
 
     def test_unknown_type(self):
-        rows, types, _ = quota.check_rooms(
+        rows, types, _ = area.check_rooms(
             [{"name": "X", "type": "Gym", "floor": "L00", "area": 50.0}], self.brief)
         self.assertEqual(rows[0]["status"], "NOT IN BRIEF")
         self.assertIn("NOT IN BRIEF", [t["status"] for t in types])
 
 
-class ScurryTest(unittest.TestCase):
+class TermiteFireEscapeTest(unittest.TestCase):
     def run_model(self, doors=None, limit=25.0):
-        return scurry.escape_analysis(flat_rooms(), doors if doors is not None else all_points("doors"),
+        return fire_escape.escape_analysis(flat_rooms(), doors if doors is not None else all_points("doors"),
                                       all_points("exits"), max_distance=limit, cell=0.5)
 
     def test_single_room_matches_straight_line(self):
         room = [{"name": "Hall", "poly": [(0, 0), (20, 0), (20, 10), (0, 10)], "z": 0.0}]
-        res = scurry.escape_analysis(room, [], [(0.0, 5.0, 0.0)], cell=0.25)
+        res = fire_escape.escape_analysis(room, [], [(0.0, 5.0, 0.0)], cell=0.25)
         r = res["rooms"][0]
         straight = ((20 - 0.125) ** 2 + (5 - 0.125) ** 2) ** 0.5
         self.assertAlmostEqual(r["worst"], straight, delta=0.08 * straight + 1.0)
@@ -110,36 +110,36 @@ class ScurryTest(unittest.TestCase):
         self.assertEqual(by["L00 Kitchen"]["status"], "OK")
 
     def test_heat_colour(self):
-        self.assertEqual(scurry.heat_colour(0, 25), (40, 170, 90))
-        self.assertEqual(scurry.heat_colour(30, 25), (120, 20, 35))
-        self.assertEqual(scurry.heat_colour(None, 25), (150, 150, 150))
+        self.assertEqual(fire_escape.heat_colour(0, 25), (40, 170, 90))
+        self.assertEqual(fire_escape.heat_colour(30, 25), (120, 20, 35))
+        self.assertEqual(fire_escape.heat_colour(None, 25), (150, 150, 150))
 
 
 class SimulationTest(unittest.TestCase):
     route = [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (4.0, 3.0, 0.0)]
 
     def test_route_length(self):
-        self.assertAlmostEqual(scurry.route_length(self.route), 7.0)
+        self.assertAlmostEqual(fire_escape.route_length(self.route), 7.0)
 
     def test_walker_moves_along_the_route_and_stops_at_the_exit(self):
-        x, y, z, hx, hy, arrived = scurry.walker_at(self.route, 2.0)
+        x, y, z, hx, hy, arrived = fire_escape.walker_at(self.route, 2.0)
         self.assertEqual((round(x, 6), round(y, 6), hx, hy, arrived), (2.0, 0.0, 1.0, 0.0, False))
-        x, y, z, hx, hy, arrived = scurry.walker_at(self.route, 5.0)   # turned the corner
+        x, y, z, hx, hy, arrived = fire_escape.walker_at(self.route, 5.0)   # turned the corner
         self.assertEqual((round(x, 6), round(y, 6), round(hx, 6), round(hy, 6)), (4.0, 1.0, 0.0, 1.0))
-        x, y, z, hx, hy, arrived = scurry.walker_at(self.route, 99.0)  # clamped at the exit
+        x, y, z, hx, hy, arrived = fire_escape.walker_at(self.route, 99.0)  # clamped at the exit
         self.assertEqual((x, y, arrived), (4.0, 3.0, True))
 
     def test_stick_figure_is_a_person_sized_figure(self):
-        fig = scurry.stick_figure(0, 0, 0, 1, 0, walked=0.4)
+        fig = fire_escape.stick_figure(0, 0, 0, 1, 0, walked=0.4)
         top = max(max(p[2], q[2]) for p, q in fig["lines"])
         self.assertEqual(len(fig["lines"]), 5)
         self.assertAlmostEqual(top, 1.45)
         self.assertAlmostEqual(fig["head"][0][2] + fig["head"][1], 1.77)
-        mm = scurry.stick_figure(0, 0, 0, 1, 0, walked=0.4, unit=1000.0)  # millimetre model
+        mm = fire_escape.stick_figure(0, 0, 0, 1, 0, walked=0.4, unit=1000.0)  # millimetre model
         self.assertAlmostEqual(mm["head"][0][2], 1620.0)
 
     def test_signs_blink_once_a_second(self):
-        self.assertEqual([scurry.sign_on(t) for t in (0.0, 0.4, 0.6, 1.0, 1.6)], [True, True, False, True, False])
+        self.assertEqual([fire_escape.sign_on(t) for t in (0.0, 0.4, 0.6, 1.0, 1.6)], [True, True, False, True, False])
 
 
 class MoveWallTest(unittest.TestCase):
@@ -178,23 +178,23 @@ class MoveWallTest(unittest.TestCase):
 
 
 class ExportTest(unittest.TestCase):
-    def test_csv_includes_escape_columns_when_scurry_is_connected(self):
-        brief, _ = quota.parse_brief(["room_type,count,target_area_m2,tolerance_pct", "Office,2,60,10"])
+    def test_csv_includes_escape_columns_when_fire_escape_is_connected(self):
+        brief, _ = area.parse_brief(["room_type,count,target_area_m2,tolerance_pct", "Office,2,60,10"])
         rooms = [{"name": "Office A", "type": "Office", "floor": "L00", "area": 60.0,
                   "escape_m": 12.5, "escape_status": "OK", "walk_s": 10.4},
                  {"name": "Office B", "type": "Office", "floor": "L01", "area": 60.0,
                   "escape_m": 30.1, "escape_status": "TOO FAR", "walk_s": 25.1}]
-        rows, types, summary = quota.check_rooms(rooms, brief)
-        text = quota.report_csv(rows, types, summary)
+        rows, types, summary = area.check_rooms(rooms, brief)
+        text = area.report_csv(rows, types, summary)
         self.assertIn("escape_distance_m,escape_status,walk_time_s", text)
         self.assertIn("L01,Office B,Office,60.00,60.00,0.00,OK,30.10,TOO FAR,25.10", text)
         self.assertIn("rooms_over_travel_limit,1", text)
         self.assertIn("longest_escape_m,30.10", text)
 
-    def test_csv_unchanged_without_scurry(self):
-        brief, _ = quota.parse_brief(["room_type,count,target_area_m2,tolerance_pct", "Office,1,60,10"])
-        rows, types, summary = quota.check_rooms([{"name": "A", "type": "Office", "floor": "L00", "area": 60.0}], brief)
-        text = quota.report_csv(rows, types, summary)
+    def test_csv_unchanged_without_fire_escape(self):
+        brief, _ = area.parse_brief(["room_type,count,target_area_m2,tolerance_pct", "Office,1,60,10"])
+        rows, types, summary = area.check_rooms([{"name": "A", "type": "Office", "floor": "L00", "area": 60.0}], brief)
+        text = area.report_csv(rows, types, summary)
         self.assertNotIn("escape", text)
 
 

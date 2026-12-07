@@ -1,5 +1,5 @@
 """
-TERMITE | QUOTA  -  live area schedule, checked against the brief
+TERMITE | AREA  -  live area schedule, checked against the brief
 
 Takes the rooms from Survey, measures them, compares them with brief.csv and
 colours every room: green = within tolerance, red = bigger than the brief allows,
@@ -18,9 +18,9 @@ INPUTS
   default_tol  float           tolerance in % when the brief has none (default 10)
   export       bool            True = write the report CSV (use a Button)
   report_path  str             where to write it (empty = area_report.csv next to the .gh file)
-  escape_m     list of float   optional, from Scurry: worst walking distance to an exit per room (m)
-  escape_status list of str    optional, from Scurry: OK / TOO FAR / NO ROUTE per room
-  walk_s       list of float   optional, from Scurry: walking time to the exit per room (s)
+  escape_m     list of float   optional, from Termite Fire Escape: worst walking distance to an exit per room (m)
+  escape_status list of str    optional, from Termite Fire Escape: OK / TOO FAR / NO ROUTE per room
+  walk_s       list of float   optional, from Termite Fire Escape: walking time to the exit per room (s)
 OUTPUTS
   fills        list of Brep    filled rooms  -> Custom Preview "Geometry"
   colours      list of Colour  status colours -> Custom Preview "Material"
@@ -34,7 +34,7 @@ OUTPUTS
 import io
 import os
 
-NAME = "Quota"
+NAME = "Termite Area"
 
 STATUS_COLOURS = {
     "OK": (90, 190, 110),
@@ -171,7 +171,7 @@ def _csv_cell(v):
 
 
 def report_csv(room_rows, type_rows, summary):
-    """Excel-ready CSV. When Scurry is connected, each room also gets its escape distance,
+    """Excel-ready CSV. When Termite Fire Escape is connected, each room also gets its escape distance,
     escape status and walking time, and the summary counts rooms over the travel limit."""
     esc = any(r.get("escape_status") for r in room_rows)
     head = ["floor", "name", "type", "area_m2", "target_m2", "diff_pct", "status"]
@@ -216,7 +216,7 @@ if "ghenv" in globals():
     escape_m, escape_status, walk_s = _g.get("escape_m"), _g.get("escape_status"), _g.get("walk_s")
 
     def _nth(seq, i):
-        """Item i of an optional list from Scurry (same order as Survey's rooms), or None."""
+        """Item i of an optional list from Termite Fire Escape (same order as Survey's rooms), or None."""
         try:
             v = seq[i] if seq is not None and i < len(seq) else None
         except Exception:

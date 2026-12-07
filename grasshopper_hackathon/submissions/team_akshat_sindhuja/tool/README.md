@@ -5,10 +5,10 @@ Two live checks for architects working in Rhino / Grasshopper. Draw the rooms on
 | Component | What the designer gives it | What comes back | Why it earns a component |
 |---|---|---|---|
 | **Survey** | Room outlines on `ROOM::<Type>` layers, `DOOR` and `EXIT` points | Rooms, types, names, floors, doors and exits, read straight from the layers | One shared reader: draw on layers, never "Set multiple curves" again |
-| **Quota** | The rooms, plus the client's brief (`brief.csv`) | Every room coloured green (OK), red (area exceeded) or orange (too small), missing room types, area per floor, an Excel-ready report | Area schedules live in Excel and drift away from the model. Quota keeps them in sync, live |
-| **Scurry** | The rooms, doors, exits and a travel distance limit | A heatmap of walking distance to the nearest exit, the escape route from each room's worst point, rooms over the limit flagged | Escape distances are checked by hand, late. Scurry checks them while you draw |
+| **Termite Area** | The rooms, plus the client's brief (`brief.csv`) | Every room coloured green (OK), red (area exceeded) or orange (too small), missing room types, area per floor, an Excel-ready report | Area schedules live in Excel and drift away from the model. Termite Area keeps them in sync, live |
+| **Termite Fire Escape** | The rooms, doors, exits and a travel distance limit | A heatmap of walking distance to the nearest exit, the escape route from each room's worst point, rooms over the limit flagged | Escape distances are checked by hand, late. Termite Fire Escape checks them while you draw |
 
-![Preview of Quota and Scurry on the test office](preview/test_office_preview.png)
+![Preview of Termite Area and Termite Fire Escape on the test office](preview/test_office_preview.png)
 
 *The preview above was made outside Rhino, from the same code, to check the logic.*
 
@@ -20,8 +20,8 @@ Two live checks for architects working in Rhino / Grasshopper. Draw the rooms on
 tool/
 ├── grasshopper/
 │   ├── survey.py      # reads the Rhino model by layer (shared)
-│   ├── quota.py       # area check against the brief
-│   └── scurry.py      # escape distance check
+│   ├── termite_area.py       # area check against the brief
+│   └── termite_fire_escape.py      # escape distance check
 ├── rhino/
 │   ├── generate_test_model.py   # draws a 2-floor test office
 │   └── move_wall.py             # MoveWall: slide a shared wall, every room on it follows
@@ -45,7 +45,7 @@ The brief is a plain **CSV** table, so you can write it in **Excel** or Google S
 
 - `room_type` must match the layer name after `ROOM::` (case doesn't matter).
 - `tolerance_pct` is optional; empty means `default_tol` (10 %).
-- In Excel: **File → Save As → "CSV UTF-8 (Comma delimited) (*.csv)"**. Keep the header row exactly as above. Quota does not read `.xlsx` directly. CSV works in Rhino 7 and 8 without any extra library.
+- In Excel: **File → Save As → "CSV UTF-8 (Comma delimited) (*.csv)"**. Keep the header row exactly as above. Termite Area does not read `.xlsx` directly. CSV works in Rhino 7 and 8 without any extra library.
 - A brief from a client often comes as a room schedule: copy its type, number and area columns into this format.
 
 ## How to draw a model for Termite
@@ -87,7 +87,7 @@ Rooms share walls, so moving one outline by hand leaves gaps or overlaps. **Move
 3. **Move the mouse:** the wall slides on an orthogonal guide (perpendicular to the wall), with a red live preview of every room that changes. Snaps work. Or **type a distance** + Enter (negative = the other way).
 4. **Click to place.** Every room sharing that straight wall updates, and rooms meeting it at a T-junction stretch with it. Only that floor changes. **Ctrl+Z** undoes it in one step.
 
-With Survey's Timer running, Quota and Scurry update right after the click. On the test office, slide the L01 wall between Meeting 1 and Meeting 2 two metres west: both become 30 m², and red and orange turn green.
+With Survey's Timer running, Termite Area and Termite Fire Escape update right after the click. On the test office, slide the L01 wall between Meeting 1 and Meeting 2 two metres west: both become 30 m², and red and orange turn green.
 
 ## Set up the Grasshopper definition
 
@@ -103,7 +103,7 @@ Make three script components: Rhino 8: **Maths > Script > Python 3 Script**. Rhi
 
 **Live updates:** Survey reads the Rhino document, but Grasshopper does not know when you edit Rhino objects. Add a **Timer** (Params > Util > Timer), set it to 500 ms, and drag its wire onto Survey. Now every change in Rhino shows up within half a second.
 
-### Quota (`quota.py`)
+### Termite Area (`termite_area.py`)
 
 | Input | Access / type hint | Connect to |
 |---|---|---|
@@ -114,13 +114,13 @@ Make three script components: Rhino 8: **Maths > Script > Python 3 Script**. Rhi
 | `default_tol` | Item / float | optional, default 10 % |
 | `export` | Item / bool | a **Button**: writes the report |
 | `report_path` | Item / str | optional, default `area_report.csv` next to the `.gh` file |
-| `escape_m`, `escape_status`, `walk_s` | List | optional: Scurry's outputs of the same names. They add escape distance, escape status and walking time per room to the export |
+| `escape_m`, `escape_status`, `walk_s` | List | optional: Termite Fire Escape's outputs of the same names. They add escape distance, escape status and walking time per room to the export |
 
 Outputs: `fills`, `colours`, `label_pts`, `labels`, `room_report`, `type_report`, `summary`, `log`.
 
 Display: **Custom Preview** (Display > Preview) with `fills` → Geometry and `colours` → Material. **Text Tag 3D** (Display > Dimensions) with `label_pts` → Location, `labels` → Text, size about 0.3. **Panels** for `summary`, `type_report`, `room_report`.
 
-### Scurry (`scurry.py`)
+### Termite Fire Escape (`termite_fire_escape.py`)
 
 | Input | Access / type hint | Connect to |
 |---|---|---|
@@ -138,13 +138,13 @@ Display: **Custom Preview** (Display > Preview) with `fills` → Geometry and `c
 
 Outputs: `heatmap`, `routes`, `label_pts`, `labels`, `colours`, `report`, `people`, `people_colours`, `signs`, `sign_pts`, `sign_labels`, `clock`, `escape_m`, `escape_status`, `walk_s`, `log`.
 
-**One Excel report for both checks:** wire Scurry's `escape_m`, `escape_status` and `walk_s` into Quota's inputs of the same names. Quota's `area_report.csv` then lists, per room, its area, target, status, **escape distance (m), escape status and walking time (s)**. The summary also counts rooms over the travel limit and gives the longest escape route.
+**One Excel report for both checks:** wire Termite Fire Escape's `escape_m`, `escape_status` and `walk_s` into Termite Area's inputs of the same names. Termite Area's `area_report.csv` then lists, per room, its area, target, status, **escape distance (m), escape status and walking time (s)**. The summary also counts rooms over the travel limit and gives the longest escape route.
 
 Display: `heatmap` and `signs` show their own colours (use a Shaded viewport). Show `routes` with a Custom Preview in a strong colour, and the labels with Text Tag 3D.
 
 **Evacuation simulation.** A person walks every escape route at `walk_speed`, from the room's furthest point to its exit. Green people reach the exit within the limit; red people don't. Above every exit, a green EXIT box blinks once a second.
 - Show `people` with a **Custom Preview** (`people` → Geometry, `people_colours` → Material). `sign_pts` + `sign_labels` go to a Text Tag 3D, and `clock` goes to a Panel.
-- **Live:** set `play` to True and drag a **Timer** (set to 50–100 ms) onto Scurry. The walking grid is cached, so only the people are redrawn each frame.
+- **Live:** set `play` to True and drag a **Timer** (set to 50–100 ms) onto Termite Fire Escape. The walking grid is cached, so only the people are redrawn each frame.
 - **For a video:** leave `play` off, right-click the `sim_time` slider → **Animate…**, and Grasshopper saves one image per frame.
 - `report` also gives each room's walking time to the exit at that speed.
 
@@ -152,13 +152,13 @@ Display: `heatmap` and `signs` show their own colours (use a Shaded viewport). S
 
 | What you see | Fix |
 |---|---|
-| Quota or Scurry runs many times (one result per room) | Set `rooms`, `room_types`, `room_names`, `room_floors`, `doors`, `exits` to **List Access** |
+| Termite Area or Termite Fire Escape runs many times (one result per room) | Set `rooms`, `room_types`, `room_names`, `room_floors`, `doors`, `exits` to **List Access** |
 | `'Guid' object has no attribute ...` | Set the type hint to `Curve` (`rooms`) or `Point3d` (`doors`, `exits`) |
 | Survey says `0 rooms` | Check the layer names (`ROOM::Office`, not `Rooms::Office`) and that the layers are on |
 | Every room is UNDER | Rooms drawn in metres in a millimetre file (or the other way). Check `unit_scale` and the log line `units:` |
 | `brief_path does not exist` | Point the File Path param at `data/brief.csv` |
 | Changes in Rhino do not show | Wire a Timer onto Survey (see above) |
-| Phone Booth `MISSING 4` on the test office | Expected: the test model has no phone booths, so Quota has something to flag |
+| Phone Booth `MISSING 4` on the test office | Expected: the test model has no phone booths, so Termite Area has something to flag |
 
 ---
 
@@ -169,18 +169,18 @@ Rhino model (layers)                       brief.csv
   ROOM::<Type>, DOOR, EXIT                      │
         │                                       │
         ▼                                       ▼
-    SURVEY ── rooms, types, floors ──────►  QUOTA ──► coloured rooms, labels, report panels, area_report.csv
+    SURVEY ── rooms, types, floors ──────►  TERMITE AREA ──► coloured rooms, labels, report panels, area_report.csv
         │
-        └── rooms, doors, exits ─────────►  SCURRY ──► distance heatmap, escape routes, flagged rooms
+        └── rooms, doors, exits ─────────►  TERMITE FIRE ESCAPE ──► distance heatmap, escape routes, flagged rooms
 ```
 
-- **Quota** measures each outline (`AreaMassProperties`), converts to m², matches the room type to the brief (case does not matter) and compares the area with the target ± tolerance. Then it counts rooms per type against the brief.
-- **Scurry** turns each floor into a grid of cells. A cell belongs to the room it is in. You can walk freely inside a room, but you can cross into another room only near a `DOOR` point: room outlines act as walls. **Dijkstra's shortest-path algorithm** spreads out from all `EXIT` points at once and gives every cell its walking distance to the nearest exit. The furthest cell of each room is its worst point, and its route is traced back to the exit.
+- **Termite Area** measures each outline (`AreaMassProperties`), converts to m², matches the room type to the brief (case does not matter) and compares the area with the target ± tolerance. Then it counts rooms per type against the brief.
+- **Termite Fire Escape** turns each floor into a grid of cells. A cell belongs to the room it is in. You can walk freely inside a room, but you can cross into another room only near a `DOOR` point: room outlines act as walls. **Dijkstra's shortest-path algorithm** spreads out from all `EXIT` points at once and gives every cell its walking distance to the nearest exit. The furthest cell of each room is its worst point, and its route is traced back to the exit.
 
 ## Limits
 
 - Rooms must be **closed, flat curves** on the right layers. A wrong layer name means a wrong room type.
-- Scurry walks on a grid in 8 directions: distances can be a few percent longer than the true shortest route. Cell centres are half a cell away from walls.
+- Termite Fire Escape walks on a grid in 8 directions: distances can be a few percent longer than the true shortest route. Cell centres are half a cell away from walls.
 - Room outlines are the walls. Furniture, columns and internal partitions without their own outline are ignored.
 - Each floor is checked on its own: stairs count as exits, travel down the stair is not measured.
 - One distance limit for the whole model. Real fire codes vary with use, sprinklers, and one-way vs two-way escape (for example 18 m vs 45 m for offices in England). **This is a design aid, not a fire engineering check.**
@@ -193,8 +193,8 @@ All three scripts were run inside Rhino 8 (Windows, Python 3) on the test office
 | Tool | Result |
 |---|---|
 | Survey | 18 rooms, 16 doors, 3 exits, 2 floors, metres |
-| Quota | Net area 900 m² of 904 m² in the brief. L01 Meeting 1 OVER (42 / 30 m², +40 %), L01 Meeting 2 UNDER (18 / 30 m², −40 %), Phone Booth MISSING 4. Room types OK: 6 of 8 |
-| Scurry | 18 rooms checked, 3 over 25 m, all on L01 (stair is the only exit): Office A 30.1 m, Open Office 29.6 m, Corridor 27.3 m. Heatmap of 3,602 cells |
+| Termite Area | Net area 900 m² of 904 m² in the brief. L01 Meeting 1 OVER (42 / 30 m², +40 %), L01 Meeting 2 UNDER (18 / 30 m², −40 %), Phone Booth MISSING 4. Room types OK: 6 of 8 |
+| Termite Fire Escape | 18 rooms checked, 3 over 25 m, all on L01 (stair is the only exit): Office A 30.1 m, Open Office 29.6 m, Corridor 27.3 m. Heatmap of 3,602 cells |
 
 ## Run the tests (outside Rhino)
 

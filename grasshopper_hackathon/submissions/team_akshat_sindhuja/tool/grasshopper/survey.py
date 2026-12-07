@@ -1,5 +1,5 @@
 """
-TERMITE | SURVEY  -  reads the Rhino model (shared by Quota and Scurry)
+TERMITE | SURVEY  -  reads the Rhino model (shared by Termite Area and Termite Fire Escape)
 
 Reads the active Rhino document by layer, so you never have to "Set multiple curves":
   ROOM::<Type>  closed planar curves  -> rooms, the sublayer name is the room type
