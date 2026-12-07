@@ -1,5 +1,5 @@
 """
-TERMITE | SURVEY  -  reads the Rhino model (shared by Termite Area and Termite Fire Escape)
+MASON BEE | SURVEY  -  reads the Rhino model (shared by Mason Bee Area and Mason Bee Fire Escape)
 
 Reads the active Rhino document by layer, so you never have to "Set multiple curves":
   ROOM::<Type>  closed planar curves  -> rooms, the sublayer name is the room type
@@ -24,7 +24,7 @@ OUTPUTS
   room_floors  list of float  floor elevation (lowest Z of each outline, in model units)
   doors        list of Point3d
   exits        list of Point3d
-  floorplates  list of Curve  slab outlines (one per floor) -> Termite Area "floorplates"
+  floorplates  list of Curve  slab outlines (one per floor) -> Mason Bee Area "floorplates"
   unit_scale   float          metres per model unit (1.0 for metres, 0.001 for mm)
   log          str
 """

@@ -1,8 +1,8 @@
 #! python3
 """
-TERMITE | TRACE  -  makes the Termite layers for you from an ordinary CAD plan.
+MASON BEE | TRACE  -  makes the Mason Bee layers for you from an ordinary CAD plan.
 
-A plan from AutoCAD / a DWG is usually loose wall lines plus room-name texts. Termite needs closed
+A plan from AutoCAD / a DWG is usually loose wall lines plus room-name texts. Mason Bee needs closed
 room outlines on ROOM::<Type> layers, DOOR and EXIT points. Trace builds them:
 
   1. Window-select ONE floor of the plan: its wall lines and its room-name texts. Furniture,
@@ -18,7 +18,7 @@ room outlines on ROOM::<Type> layers, DOOR and EXIT points. Trace builds them:
      millimetres (common with DWG imports), it tells you and offers to fix the file units.
 
 Run in Rhino 8 (ScriptEditor or _-RunPythonScript) or make an alias, e.g. TT. Undo restores all.
-Outside Rhino:  python termite_trace.py plan.3dm out.3dm  (needs rhino3dm; see trace_file()).
+Outside Rhino:  python mason_bee_trace.py plan.3dm out.3dm  (needs rhino3dm; see trace_file()).
 
 How it works (pure Python, tested in tests/test_tools.py): the floor is rasterised into small cells
 (5 cm); wall lines block cells. Openings narrower than a door (default 1.0 m) are closed by growing
@@ -622,13 +622,13 @@ def run():
         msg = ("The room labels say this drawing is in %s, but the file is set to %s.\n"
                "Change the file units to %s (geometry is not scaled) and run Trace again?") % (
             g[1], doc.ModelUnitSystem, g[1])
-        if Rhino.UI.Dialogs.ShowMessage(msg, "Termite Trace", Rhino.UI.ShowMessageButton.YesNo,
+        if Rhino.UI.Dialogs.ShowMessage(msg, "Mason Bee Trace", Rhino.UI.ShowMessageButton.YesNo,
                                          Rhino.UI.ShowMessageIcon.Warning) == Rhino.UI.ShowMessageResult.Yes:
             unit = {0.001: Rhino.UnitSystem.Millimeters, 0.01: Rhino.UnitSystem.Centimeters,
                     0.0254: Rhino.UnitSystem.Inches, 0.3048: Rhino.UnitSystem.Feet,
                     1.0: Rhino.UnitSystem.Meters}[g[0]]
             doc.AdjustModelUnitSystem(unit, False)
-            print("Termite Trace: file units set to %s. Run Trace again." % g[1])
+            print("Mason Bee Trace: file units set to %s. Run Trace again." % g[1])
         return
     z = level.CurrentValue * height.CurrentValue / u
 
@@ -649,7 +649,7 @@ def run():
             L.ParentLayerId = parent.Id
         return doc.Layers.Add(L)
 
-    undo = doc.BeginUndoRecord("Termite Trace")
+    undo = doc.BeginUndoRecord("Mason Bee Trace")
     for r in res["rooms"]:
         pts = [rg.Point3d(x / u, y / u, z) for x, y in r["poly"]]
         crv = rg.PolylineCurve(pts + [pts[0]])
@@ -669,7 +669,7 @@ def run():
         doc.Objects.AddCurve(rg.PolylineCurve(pts + [pts[0]]), a)
     doc.EndUndoRecord(undo)
     doc.Views.Redraw()
-    print("Termite Trace: floor %d -> %d rooms, %d doors, %d exits." % (
+    print("Mason Bee Trace: floor %d -> %d rooms, %d doors, %d exits." % (
         level.CurrentValue, len(res["rooms"]), len(res["doors"]), len(res["exits"])))
     for n in res["notes"]:
         print("  " + n)

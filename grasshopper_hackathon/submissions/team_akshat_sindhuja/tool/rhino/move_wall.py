@@ -1,6 +1,6 @@
 #! python3
 """
-TERMITE | MOVE WALL  -  slide a wall in plan, and every room that shares it follows.
+MASON BEE | MOVE WALL  -  slide a wall in plan, and every room that shares it follows.
 
 Run in Rhino (Rhino 8: ScriptEditor or _-RunPythonScript, Rhino 7: _RunPythonScript), or make an alias:
   Options > Aliases > New:  MW   ->   ! _-RunPythonScript "C:\\path\\to\\tool\\rhino\\move_wall.py"
@@ -198,7 +198,7 @@ def run():
         return
     if abs(d) < 1e-9:
         return
-    undo = doc.BeginUndoRecord("Termite MoveWall")
+    undo = doc.BeginUndoRecord("Mason Bee MoveWall")
     for k, pts in moved(polys, moves, n, d).items():
         crv = rg.PolylineCurve([rg.Point3d(*q) for q in pts + [pts[0]]])
         doc.Objects.Replace(objs[k].Id, crv)

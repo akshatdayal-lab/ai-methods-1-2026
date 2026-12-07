@@ -1,12 +1,12 @@
 """
-Termite Trace outside Rhino, on a .3dm file (needs:  pip install rhino3dm).
+Mason Bee Trace outside Rhino, on a .3dm file (needs:  pip install rhino3dm).
 
   python trace_3dm.py plan.3dm out.3dm --floor "Ground:0:x0,y0,x1,y1" --floor "First:1:x0,y0,x1,y1"
          [--units inches] [--layers 0,WALLS] [--height 3.2]
 
 Each --floor is a name, a level number and a window (in the file's units) around that floor's drawing.
 --units overrides the file units when they are wrong (DWG imports). --layers lists the wall layers
-(default: every layer except furniture, hatch, landscape, text, dimension and Termite layers).
+(default: every layer except furniture, hatch, landscape, text, dimension and Mason Bee layers).
 Writes out.3dm in metres with ROOM::<Type>, DOOR, EXIT and FLOORPLATE layers, the floors raised to
 level x height, and prints what it found. Also writes out_brief.csv: a starting brief from the labels.
 """
@@ -15,7 +15,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import termite_trace as T  # noqa: E402
+import mason_bee_trace as T  # noqa: E402
 
 UNITS = {"millimetres": 0.001, "mm": 0.001, "centimetres": 0.01, "cm": 0.01, "inches": 0.0254,
          "in": 0.0254, "feet": 0.3048, "ft": 0.3048, "metres": 1.0, "m": 1.0}

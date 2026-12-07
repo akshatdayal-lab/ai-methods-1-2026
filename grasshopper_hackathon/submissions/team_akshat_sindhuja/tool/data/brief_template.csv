@@ -1,5 +1,5 @@
 room_type,count,target_area_m2,tolerance_pct,notes
-# TERMITE BRIEF TEMPLATE. Open in Excel, replace the example rows, Save As "CSV UTF-8 (Comma delimited)".
+# MASON BEE BRIEF TEMPLATE. Open in Excel, replace the example rows, Save As "CSV UTF-8 (Comma delimited)".
 # One row per room TYPE. room_type must match the layer name in Rhino: ROOM::<room_type> (case does not matter).
 # count = how many rooms of this type. target_area_m2 = net area of ONE room. tolerance_pct = +/- % still OK (empty = 10).
 # Lines starting with # are ignored. The notes column is for you and is ignored too.

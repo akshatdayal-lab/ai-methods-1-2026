@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Team** | Akshat Dayal, Sindhuja Davuluri |
-| **Tool** | **Termite**: live area check against the brief (Termite Area) and escape distance check (Termite Fire Escape). See [`tool/`](tool/README.md) |
+| **Tool** | **Mason Bee**: live area check against the brief (Mason Bee Area) and escape distance check (Mason Bee Fire Escape). See [`tool/`](tool/README.md) |
 | **Platform** | Rhino / Grasshopper |
-| **Tool repository** | _link once created_ |
+| **Tool repository** | https://github.com/akshatdayal-lab/ai-methods-1-2026/tree/claude/happy-faraday-s79uhg/grasshopper_hackathon/submissions/team_akshat_sindhuja |
 | **Presentation** | _link_ |
 | **Video** | _link_ |
 | **Final session** | Wednesday 9 December 2026 |
@@ -14,8 +14,8 @@
 
 Keep two office checks live while designing, instead of redoing them by hand before each deadline:
 
-- **Termite Area:** do the rooms match the client's brief (areas and counts)?
-- **Termite Fire Escape:** can everyone reach an exit within the travel distance limit?
+- **Mason Bee Area:** do the rooms match the client's brief (areas and counts)?
+- **Mason Bee Fire Escape:** can everyone reach an exit within the travel distance limit?
 
 ## System architecture
 

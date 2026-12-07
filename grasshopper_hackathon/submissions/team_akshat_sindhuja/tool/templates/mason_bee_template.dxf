@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461382.9171875
+2461382.9233333333
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461382.9171875
+2461382.9233333333
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{CEC98D4A-D7AD-4F87-8336-7232D8B02520}
+{410D467B-4DB3-4F0D-B4B5-4A58624F9BC5}
   9
 $VERSIONGUID
   2
-{BF173C8F-761C-41AA-A4F0-AF6663F07AFF}
+{240C02B1-8F05-4DB2-83BF-D9D6547E6945}
   9
 $EXTNAMES
 290
@@ -5707,7 +5707,7 @@ AcDbText
  40
 0.35
   1
-TERMITE TEMPLATE (units: metres)
+MASON BEE TEMPLATE (units: metres)
  11
 0.0
  21
@@ -5887,7 +5887,7 @@ AcDbText
  40
 0.35
   1
-REFERENCE: put the imported plan / image here (Termite ignores it).
+REFERENCE: put the imported plan / image here (Mason Bee ignores it).
  11
 0.0
  21
@@ -5917,7 +5917,7 @@ AcDbText
  40
 0.35
   1
-Or skip the drawing: import a CAD plan and run Termite Trace (rhino/termite_trace.py).
+Or skip the drawing: import a CAD plan and run Mason Bee Trace (rhino/mason_bee_trace.py).
  11
 0.0
  21
@@ -7029,7 +7029,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-07T22:00:45.023576+00:00
+1.4.5 @ 2026-12-07T22:09:36.350511+00:00
   0
 VISUALSTYLE
   5
@@ -13591,7 +13591,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-07T22:00:45.029042+00:00
+1.4.5 @ 2026-12-07T22:09:36.358552+00:00
   0
 ENDSEC
   0

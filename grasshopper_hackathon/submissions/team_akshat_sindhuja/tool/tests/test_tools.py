@@ -1,5 +1,5 @@
 """
-Tests for the pure logic of Termite Area and Termite Fire Escape, run outside Rhino:
+Tests for the pure logic of Mason Bee Area and Mason Bee Fire Escape, run outside Rhino:
     python -m unittest discover -s tests -v      (from the tool/ folder)
 """
 import importlib.util
@@ -17,11 +17,11 @@ def _load(name, rel):
     return mod
 
 
-area = _load("termite_area", "grasshopper/termite_area.py")
-fire_escape = _load("termite_fire_escape", "grasshopper/termite_fire_escape.py")
+area = _load("mason_bee_area", "grasshopper/mason_bee_area.py")
+fire_escape = _load("mason_bee_fire_escape", "grasshopper/mason_bee_fire_escape.py")
 model = _load("model", "rhino/generate_test_model.py")
 movewall = _load("movewall", "rhino/move_wall.py")
-trace = _load("termite_trace", "rhino/termite_trace.py")
+trace = _load("mason_bee_trace", "rhino/mason_bee_trace.py")
 
 
 def shoelace(poly):
@@ -40,7 +40,7 @@ def all_points(key):
     return [(x, y, f["z"]) for f in model.office_layout() for x, y in f[key]]
 
 
-class TermiteAreaTest(unittest.TestCase):
+class MasonBeeAreaTest(unittest.TestCase):
     def setUp(self):
         self.brief, problems = area.load_brief(os.path.join(ROOT, "data", "brief.csv"))
         self.assertEqual(problems, [])
@@ -78,7 +78,7 @@ class TermiteAreaTest(unittest.TestCase):
         self.assertIn("NOT IN BRIEF", [t["status"] for t in types])
 
 
-class TermiteFireEscapeTest(unittest.TestCase):
+class MasonBeeFireEscapeTest(unittest.TestCase):
     def run_model(self, doors=None, limit=25.0):
         return fire_escape.escape_analysis(flat_rooms(), doors if doors is not None else all_points("doors"),
                                       all_points("exits"), max_distance=limit, cell=0.5)
@@ -224,7 +224,7 @@ class BriefAndFloorplateTest(unittest.TestCase):
 
 
 class TraceTest(unittest.TestCase):
-    """Termite Trace: rooms, doors and exits from loose wall lines and room labels."""
+    """Mason Bee Trace: rooms, doors and exits from loose wall lines and room labels."""
     # a 7 x 3 m box, a partition at x = 4 with a 0.9 m door, an opening in the left wall
     SEGS = [(0, 0, 7, 0), (7, 0, 7, 3), (7, 3, 0, 3), (0, 3, 0, 2), (0, 1, 0, 0),
             (4, 0, 4, 1.0), (4, 1.9, 4, 3)]

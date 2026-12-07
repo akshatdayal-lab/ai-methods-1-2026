@@ -1,8 +1,8 @@
 """
-Builds the Termite drawing templates (run once; needs  pip install rhino3dm ezdxf):
+Builds the Mason Bee drawing templates (run once; needs  pip install rhino3dm ezdxf):
     python templates/make_templates.py
-  termite_template.3dm  Rhino, metres: Termite layers + a floor plate per floor + notes
-  termite_template.dxf  the same for AutoCAD (open it and Save As DWG). DXF/DWG layer names cannot
+  mason_bee_template.3dm  Rhino, metres: Mason Bee layers + a floor plate per floor + notes
+  mason_bee_template.dxf  the same for AutoCAD (open it and Save As DWG). DXF/DWG layer names cannot
                         contain "::", so rooms use ROOM-<Type> (Survey reads both).
 Room-type sublayers come from data/brief_template.csv plus a few common types.
 Change FLOORS / PLATE below for another floor plate.
@@ -18,14 +18,14 @@ EXTRA_TYPES = ["Bedroom", "Living", "Toilet", "Stair", "Lobby"]
 COLOURS = [(120, 150, 210), (230, 170, 90), (110, 190, 200), (220, 120, 100), (140, 200, 120),
            (200, 160, 210), (170, 130, 90), (190, 190, 190), (90, 160, 160), (210, 200, 110)]
 NOTES = [
-    "TERMITE TEMPLATE (units: metres)",
+    "MASON BEE TEMPLATE (units: metres)",
     "FLOORPLATE: one closed outline per floor (slab edge). Replace the 30 x 15 m rectangles.",
     "ROOM::<Type>: one closed flat outline per room. Object name = room name. Type = sublayer.",
     "   New type? Add a sublayer under ROOM with the same name as in the brief CSV.",
     "DOOR: a point in each opening between two rooms.   EXIT: a point at each exit / stair.",
     "Floors are read by height: draw each floor at its floor height (L00 = 0 m, L01 = 3.2 m).",
-    "REFERENCE: put the imported plan / image here (Termite ignores it).",
-    "Or skip the drawing: import a CAD plan and run Termite Trace (rhino/termite_trace.py).",
+    "REFERENCE: put the imported plan / image here (Mason Bee ignores it).",
+    "Or skip the drawing: import a CAD plan and run Mason Bee Trace (rhino/mason_bee_trace.py).",
 ]
 
 
@@ -96,6 +96,6 @@ def make_dxf(path):
 
 
 if __name__ == "__main__":
-    make_3dm(os.path.join(HERE, "termite_template.3dm"))
-    make_dxf(os.path.join(HERE, "termite_template.dxf"))
-    print("written termite_template.3dm and termite_template.dxf")
+    make_3dm(os.path.join(HERE, "mason_bee_template.3dm"))
+    make_dxf(os.path.join(HERE, "mason_bee_template.dxf"))
+    print("written mason_bee_template.3dm and mason_bee_template.dxf")
