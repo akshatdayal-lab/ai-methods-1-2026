@@ -114,5 +114,32 @@ class ScurryTest(unittest.TestCase):
         self.assertEqual(scurry.heat_colour(None, 25), (150, 150, 150))
 
 
+class SimulationTest(unittest.TestCase):
+    route = [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (4.0, 3.0, 0.0)]
+
+    def test_route_length(self):
+        self.assertAlmostEqual(scurry.route_length(self.route), 7.0)
+
+    def test_walker_moves_along_the_route_and_stops_at_the_exit(self):
+        x, y, z, hx, hy, arrived = scurry.walker_at(self.route, 2.0)
+        self.assertEqual((round(x, 6), round(y, 6), hx, hy, arrived), (2.0, 0.0, 1.0, 0.0, False))
+        x, y, z, hx, hy, arrived = scurry.walker_at(self.route, 5.0)   # turned the corner
+        self.assertEqual((round(x, 6), round(y, 6), round(hx, 6), round(hy, 6)), (4.0, 1.0, 0.0, 1.0))
+        x, y, z, hx, hy, arrived = scurry.walker_at(self.route, 99.0)  # clamped at the exit
+        self.assertEqual((x, y, arrived), (4.0, 3.0, True))
+
+    def test_stick_figure_is_a_person_sized_figure(self):
+        fig = scurry.stick_figure(0, 0, 0, 1, 0, walked=0.4)
+        top = max(max(p[2], q[2]) for p, q in fig["lines"])
+        self.assertEqual(len(fig["lines"]), 5)
+        self.assertAlmostEqual(top, 1.45)
+        self.assertAlmostEqual(fig["head"][0][2] + fig["head"][1], 1.77)
+        mm = scurry.stick_figure(0, 0, 0, 1, 0, walked=0.4, unit=1000.0)  # millimetre model
+        self.assertAlmostEqual(mm["head"][0][2], 1620.0)
+
+    def test_signs_blink_once_a_second(self):
+        self.assertEqual([scurry.sign_on(t) for t in (0.0, 0.4, 0.6, 1.0, 1.6)], [True, True, False, True, False])
+
+
 if __name__ == "__main__":
     unittest.main()

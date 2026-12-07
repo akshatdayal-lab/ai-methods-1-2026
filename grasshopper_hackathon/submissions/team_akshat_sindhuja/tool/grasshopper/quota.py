@@ -2,8 +2,8 @@
 TERMITE | QUOTA  -  live area schedule, checked against the brief
 
 Takes the rooms from Survey, measures them, compares them with brief.csv and
-colours every room: green = within tolerance, red = too small, orange = too big,
-grey = room type not in the brief. Brief types with no rooms are listed as MISSING.
+colours every room: green = within tolerance, red = bigger than the brief allows,
+orange = smaller than the brief, grey = room type not in the brief. Brief types with no rooms are listed as MISSING.
 
 brief.csv columns:  room_type, count, target_area_m2, tolerance_pct
 
@@ -35,8 +35,8 @@ NAME = "Quota"
 
 STATUS_COLOURS = {
     "OK": (90, 190, 110),
-    "UNDER": (225, 75, 65),
-    "OVER": (240, 165, 50),
+    "UNDER": (240, 165, 50),   # orange: too small
+    "OVER": (225, 75, 65),     # red: area exceeded
     "NOT IN BRIEF": (165, 165, 165),
 }
 

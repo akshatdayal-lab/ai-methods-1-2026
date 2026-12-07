@@ -5,7 +5,7 @@ Two live checks for architects working in Rhino / Grasshopper. Draw the rooms on
 | Component | What the designer gives it | What comes back | Why it earns a component |
 |---|---|---|---|
 | **Survey** | Room outlines on `ROOM::<Type>` layers, `DOOR` and `EXIT` points | Rooms, types, names, floors, doors and exits, read straight from the layers | One shared reader: draw on layers, never "Set multiple curves" again |
-| **Quota** | The rooms, plus the client's brief (`brief.csv`) | Every room coloured OK / UNDER / OVER, missing room types, area per floor, an Excel-ready report | Area schedules live in Excel and drift away from the model. Quota keeps them in sync, live |
+| **Quota** | The rooms, plus the client's brief (`brief.csv`) | Every room coloured green (OK), red (area exceeded) or orange (too small), missing room types, area per floor, an Excel-ready report | Area schedules live in Excel and drift away from the model. Quota keeps them in sync, live |
 | **Scurry** | The rooms, doors, exits and a travel distance limit | A heatmap of walking distance to the nearest exit, the escape route from each room's worst point, rooms over the limit flagged | Escape distances are checked by hand, late. Scurry checks them while you draw |
 
 ![Preview of Quota and Scurry on the test office](preview/test_office_preview.png)
@@ -32,6 +32,20 @@ tool/
 ```
 
 ---
+
+## The brief (`data/brief.csv`)
+
+The brief is a plain **CSV** table, so you can write it in **Excel** or Google Sheets. One row per room type:
+
+| room_type | count | target_area_m2 | tolerance_pct |
+|---|---|---|---|
+| Office | 4 | 60 | 10 |
+| Meeting | 4 | 30 | 10 |
+
+- `room_type` must match the layer name after `ROOM::` (case doesn't matter).
+- `tolerance_pct` is optional; empty means `default_tol` (10 %).
+- In Excel: **File → Save As → "CSV UTF-8 (Comma delimited) (*.csv)"**. Keep the header row exactly as above. Quota does not read `.xlsx` directly. CSV works in Rhino 7 and 8 without any extra library.
+- A brief from a client often comes as a room schedule: copy its type, number and area columns into this format.
 
 ## How to draw a model for Termite
 
@@ -105,9 +119,19 @@ Display: **Custom Preview** (Display > Preview) with `fills` → Geometry and `c
 | `cell` | Item / float | optional, grid size in metres (default 0.5) |
 | `door_radius` | Item / float | optional, metres (default 0.6) |
 
-Outputs: `heatmap`, `routes`, `label_pts`, `labels`, `colours`, `report`, `log`.
+| `play` | Item / bool | optional, a **Boolean Toggle**: people walk out and exit signs blink |
+| `sim_time` | Item / float | optional, a Number Slider 0–40 (seconds) to scrub the simulation when `play` is off |
+| `walk_speed` | Item / float | optional, metres per second (default 1.2) |
 
-Display: `heatmap` shows its own colours (use a Shaded viewport). Show `routes` with a Custom Preview in a strong colour, and the labels with Text Tag 3D.
+Outputs: `heatmap`, `routes`, `label_pts`, `labels`, `colours`, `report`, `people`, `people_colours`, `signs`, `sign_pts`, `sign_labels`, `clock`, `log`.
+
+Display: `heatmap` and `signs` show their own colours (use a Shaded viewport). Show `routes` with a Custom Preview in a strong colour, and the labels with Text Tag 3D.
+
+**Evacuation simulation.** A person walks every escape route at `walk_speed`, from the room's furthest point to its exit. Green people reach the exit within the limit; red people don't. Above every exit, a green EXIT box blinks once a second.
+- Show `people` with a **Custom Preview** (`people` → Geometry, `people_colours` → Material). `sign_pts` + `sign_labels` go to a Text Tag 3D, and `clock` goes to a Panel.
+- **Live:** set `play` to True and drag a **Timer** (set to 50–100 ms) onto Scurry. The walking grid is cached, so only the people are redrawn each frame.
+- **For a video:** leave `play` off, right-click the `sim_time` slider → **Animate…**, and Grasshopper saves one image per frame.
+- `report` also gives each room's walking time to the exit at that speed.
 
 ### If something is wrong
 

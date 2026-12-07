@@ -20,6 +20,9 @@ INPUTS
   max_distance  float  m        travel distance limit (default 25; set it from your fire code)
   cell          float  m        grid size (default 0.5; smaller = slower and more precise)
   door_radius   float  m        how close to a DOOR point you can cross a wall (default 0.6)
+  play          bool            True = people walk and exit signs blink (wire a Timer of 50-100 ms)
+  sim_time      float  s        time of the simulation when play is off (a slider, 0-40)
+  walk_speed    float  m/s      walking speed of the people (default 1.2)
 OUTPUTS
   heatmap       Mesh            walking distance to the nearest exit, green -> red
   routes        list of Curve   escape route from each room's worst point
@@ -27,6 +30,12 @@ OUTPUTS
   labels        list of str
   colours       list of Colour  per room, for Custom Preview of the room outlines
   report        list of str     one line per room -> Panel
+  people        list of Curve   one walking figure per room, on its escape route -> Custom Preview
+  people_colours list of Colour green = reaches the exit within the limit, red = too far
+  signs         list of Mesh    blinking EXIT boxes above every exit (coloured, show as they are)
+  sign_pts      list of Point3d -> Text Tag 3D with sign_labels
+  sign_labels   list of str     "EXIT"
+  clock         str             simulation time -> Panel
   log           str
 """
 import heapq
@@ -227,6 +236,58 @@ def fmt_room(r, scale=1.0):
     return "%s | worst point %.1f m to exit | %s" % (r["name"], r["worst"] * scale, r["status"])
 
 
+# ---------------------------------------------------------------- simulation (pure, tested)
+WALK_SPEED = 1.2          # m/s, a usual walking speed for evacuation
+STRIDE = 0.75             # m, one step
+
+
+def route_length(route):
+    """2D length of a route [(x, y, z), ...]."""
+    return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(route, route[1:]))
+
+
+def walker_at(route, dist):
+    """Point and walking direction at `dist` along the route (clamped to its ends).
+    Returns (x, y, z, hx, hy, arrived)."""
+    if len(route) < 2:
+        x, y, z = route[0]
+        return x, y, z, 1.0, 0.0, True
+    left = max(0.0, dist)
+    for a, b in zip(route, route[1:]):
+        seg = math.hypot(b[0] - a[0], b[1] - a[1])
+        if seg <= 1e-12:
+            continue
+        hx, hy = (b[0] - a[0]) / seg, (b[1] - a[1]) / seg
+        if left <= seg:
+            f = left / seg
+            return a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2], hx, hy, False
+        left -= seg
+    x, y, z = route[-1]
+    return x, y, z, hx, hy, True
+
+
+def stick_figure(x, y, z, hx, hy, walked, unit=1.0):
+    """A 1.75 m walking person facing (hx, hy), legs and arms swinging with the distance walked.
+    Returns {"lines": [(p, q), ...], "head": (centre, radius)} with 3D tuples, in model units."""
+    swing = math.sin(2 * math.pi * walked / (2 * STRIDE))
+    def at(fwd, up):
+        return (x + hx * fwd * unit, y + hy * fwd * unit, z + up * unit)
+    hip, neck = at(0, 0.95), at(0, 1.45)
+    lines = [
+        (hip, neck),                                   # body
+        (hip, at(0.32 * swing, 0.0)),                  # leg forward / back
+        (hip, at(-0.32 * swing, 0.0)),                 # other leg
+        (at(0, 1.40), at(-0.28 * swing, 1.00)),        # arm (opposite to the leg)
+        (at(0, 1.40), at(0.28 * swing, 1.00)),         # other arm
+    ]
+    return {"lines": lines, "head": (at(0, 1.62), 0.15 * unit)}
+
+
+def sign_on(t):
+    """Exit signs blink once a second: on for half a second, off for half a second."""
+    return int(math.floor(t * 2.0)) % 2 == 0
+
+
 # ---------------------------------------------------------------- Grasshopper
 if "ghenv" in globals():
     import Rhino.Geometry as rg
@@ -241,6 +302,13 @@ if "ghenv" in globals():
     rooms, exits, doors = _g.get("rooms") or [], _g.get("exits") or [], _g.get("doors") or []
     room_names, room_floors, unit_scale = _g.get("room_names"), _g.get("room_floors"), _g.get("unit_scale")
     max_distance, cell, door_radius = _g.get("max_distance"), _g.get("cell"), _g.get("door_radius")
+    play, sim_time, walk_speed = _g.get("play"), _g.get("sim_time"), _g.get("walk_speed")
+    import time as _clock
+    try:
+        import scriptcontext as _sc
+        _sticky = _sc.sticky
+    except Exception:
+        _sticky = {}
 
     def _poly(crv, tol):
         ok, pl = crv.TryGetPolyline()
@@ -257,6 +325,7 @@ if "ghenv" in globals():
     cell_m = float(cell) if cell else 0.5
     door_m = float(door_radius) if door_radius else 0.6
     heatmap, routes, label_pts, labels, colours, report = None, [], [], [], [], []
+    people, people_colours, signs, sign_pts, sign_labels, clock = [], [], [], [], [], ""
 
     if not rooms or not exits:
         log = "Need rooms and at least one EXIT point. Connect Survey."
@@ -267,23 +336,33 @@ if "ghenv" in globals():
                   "poly": _poly(c, tol),
                   "z": float(room_floors[i]) if room_floors else c.GetBoundingBox(True).Min.Z}
                  for i, c in enumerate(rooms)]
-        res = escape_analysis(rdata, [(p.X, p.Y, p.Z) for p in doors],
-                              [(p.X, p.Y, p.Z) for p in exits],
-                              max_distance=limit_m * u, cell=cell_m * u, door_radius=door_m * u,
-                              z_tol=0.5 * u)
+        dpts = [(p.X, p.Y, p.Z) for p in doors]
+        epts = [(p.X, p.Y, p.Z) for p in exits]
+        # the walking grid only changes with the geometry: cache it, so animation frames stay fast
+        key = repr((rdata, dpts, epts, limit_m, cell_m, door_m, scale))
+        cache = _sticky.get("termite_scurry")
+        fresh = not (cache and cache[0] == key)
+        if fresh:
+            res = escape_analysis(rdata, dpts, epts,
+                                  max_distance=limit_m * u, cell=cell_m * u, door_radius=door_m * u,
+                                  z_tol=0.5 * u)
+        else:
+            res, heatmap = cache[1], cache[2]
 
-        mesh = rg.Mesh()
+        mesh = rg.Mesh() if fresh else None
         h = res["cell"] / 2.0
         lift = 0.02 * u
-        for x, y, z, d in res["cells"]:
+        for x, y, z, d in (res["cells"] if fresh else []):
             col = sd.Color.FromArgb(*heat_colour(None if d is None else d * scale, limit_m))
             v = mesh.Vertices.Count
             for dx, dy in ((-h, -h), (h, -h), (h, h), (-h, h)):
                 mesh.Vertices.Add(x + dx, y + dy, z + lift)
                 mesh.VertexColors.Add(col)
             mesh.Faces.AddFace(v, v + 1, v + 2, v + 3)
-        mesh.Normals.ComputeNormals()
-        heatmap = mesh
+        if fresh:
+            mesh.Normals.ComputeNormals()
+            heatmap = mesh
+            _sticky["termite_scurry"] = (key, res, heatmap)
 
         for r in res["rooms"]:
             colours.append(sd.Color.FromArgb(*STATUS_COLOURS.get(r["status"], (60, 60, 60))))
@@ -294,5 +373,37 @@ if "ghenv" in globals():
                 routes.append(rg.PolylineCurve([rg.Point3d(x, y, z + 2 * lift) for x, y, z in r["route"]]))
             label_pts.append(rg.Point3d(*r["worst_pt"]))
             labels.append("%s\n%.1f m  %s" % (r["name"], r["worst"] * scale, r["status"]))
+        # ---- simulation: people walking out, blinking exit signs
+        speed = (float(walk_speed) if walk_speed else WALK_SPEED) * u     # model units per second
+        walks = [r for r in res["rooms"] if r["worst"] is not None and len(r["route"]) >= 2]
+        cycle = (max([route_length(r["route"]) for r in walks]) / speed if walks else 10.0) + 3.0
+        t = (_clock.time() % cycle) if play else (float(sim_time) if sim_time else 0.0)
+        clock = "t = %.1f s" % t
+        for r in walks:
+            walked = min(t * speed, route_length(r["route"]))
+            x, y, z, hx, hy, arrived = walker_at(r["route"], walked)
+            fig = stick_figure(x, y, z + lift, hx, hy, walked / u, unit=u)
+            col = sd.Color.FromArgb(*((46, 160, 90) if r["status"] == "OK" else (220, 50, 50)))
+            for a, b in fig["lines"]:
+                people.append(rg.LineCurve(rg.Point3d(*a), rg.Point3d(*b)))
+                people_colours.append(col)
+            c, rad = fig["head"]
+            people.append(rg.ArcCurve(rg.Circle(rg.Plane(rg.Point3d(*c), rg.Vector3d(-hy, hx, 0)), rad)))
+            people_colours.append(col)
+        lit = sign_on(t)
+        on_col, off_col = sd.Color.FromArgb(0, 200, 90), sd.Color.FromArgb(15, 70, 40)
+        for p in exits:
+            h = 0.25 * u
+            c = rg.Point3d(p.X, p.Y, p.Z + 2.3 * u)
+            box = rg.BoundingBox(rg.Point3d(c.X - h, c.Y - h, c.Z - 0.12 * u), rg.Point3d(c.X + h, c.Y + h, c.Z + 0.12 * u))
+            m = rg.Mesh.CreateFromBox(box, 1, 1, 1)
+            if m:
+                m.VertexColors.CreateMonotoneMesh(on_col if lit else off_col)
+                signs.append(m)
+            sign_pts.append(rg.Point3d(c.X, c.Y, c.Z + 0.3 * u))
+            sign_labels.append("EXIT")
+        report = [ln + " | walk %.0f s" % (r["worst"] / speed) if r["worst"] is not None else ln
+                  for ln, r in zip(report, res["rooms"])]
+
         bad = len([r for r in res["rooms"] if r["status"] != "OK"])
         log = "%d rooms checked, %d fail. Limit %.1f m, grid %.2f m." % (len(res["rooms"]), bad, limit_m, cell_m)
