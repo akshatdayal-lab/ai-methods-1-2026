@@ -114,6 +114,7 @@ Make three script components: Rhino 8: **Maths > Script > Python 3 Script**. Rhi
 | `default_tol` | Item / float | optional, default 10 % |
 | `export` | Item / bool | a **Button**: writes the report |
 | `report_path` | Item / str | optional, default `area_report.csv` next to the `.gh` file |
+| `escape_m`, `escape_status`, `walk_s` | List | optional: Scurry's outputs of the same names. They add escape distance, escape status and walking time per room to the export |
 
 Outputs: `fills`, `colours`, `label_pts`, `labels`, `room_report`, `type_report`, `summary`, `log`.
 
@@ -135,7 +136,9 @@ Display: **Custom Preview** (Display > Preview) with `fills` → Geometry and `c
 | `sim_time` | Item / float | optional, a Number Slider 0–40 (seconds) to scrub the simulation when `play` is off |
 | `walk_speed` | Item / float | optional, metres per second (default 1.2) |
 
-Outputs: `heatmap`, `routes`, `label_pts`, `labels`, `colours`, `report`, `people`, `people_colours`, `signs`, `sign_pts`, `sign_labels`, `clock`, `log`.
+Outputs: `heatmap`, `routes`, `label_pts`, `labels`, `colours`, `report`, `people`, `people_colours`, `signs`, `sign_pts`, `sign_labels`, `clock`, `escape_m`, `escape_status`, `walk_s`, `log`.
+
+**One Excel report for both checks:** wire Scurry's `escape_m`, `escape_status` and `walk_s` into Quota's inputs of the same names. Quota's `area_report.csv` then lists, per room, its area, target, status, **escape distance (m), escape status and walking time (s)**. The summary also counts rooms over the travel limit and gives the longest escape route.
 
 Display: `heatmap` and `signs` show their own colours (use a Shaded viewport). Show `routes` with a Custom Preview in a strong colour, and the labels with Text Tag 3D.
 

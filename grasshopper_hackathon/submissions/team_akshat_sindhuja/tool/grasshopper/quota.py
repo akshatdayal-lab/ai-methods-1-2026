@@ -18,6 +18,9 @@ INPUTS
   default_tol  float           tolerance in % when the brief has none (default 10)
   export       bool            True = write the report CSV (use a Button)
   report_path  str             where to write it (empty = area_report.csv next to the .gh file)
+  escape_m     list of float   optional, from Scurry: worst walking distance to an exit per room (m)
+  escape_status list of str    optional, from Scurry: OK / TOO FAR / NO ROUTE per room
+  walk_s       list of float   optional, from Scurry: walking time to the exit per room (s)
 OUTPUTS
   fills        list of Brep    filled rooms  -> Custom Preview "Geometry"
   colours      list of Colour  status colours -> Custom Preview "Material"
@@ -168,15 +171,29 @@ def _csv_cell(v):
 
 
 def report_csv(room_rows, type_rows, summary):
-    out = [["ROOMS"], ["floor", "name", "type", "area_m2", "target_m2", "diff_pct", "status"]]
+    """Excel-ready CSV. When Scurry is connected, each room also gets its escape distance,
+    escape status and walking time, and the summary counts rooms over the travel limit."""
+    esc = any(r.get("escape_status") for r in room_rows)
+    head = ["floor", "name", "type", "area_m2", "target_m2", "diff_pct", "status"]
+    if esc:
+        head += ["escape_distance_m", "escape_status", "walk_time_s"]
+    out = [["ROOMS"], head]
     for r in room_rows:
-        out.append([r["floor"], r["name"], r["type"], r["area"], r["target"], r["diff_pct"], r["status"]])
+        row = [r["floor"], r["name"], r["type"], r["area"], r["target"], r["diff_pct"], r["status"]]
+        if esc:
+            row += [r.get("escape_m"), r.get("escape_status"), r.get("walk_s")]
+        out.append(row)
     out += [[], ["ROOM TYPES"], ["type", "required", "actual", "target_total_m2", "actual_total_m2", "status"]]
     for t in type_rows:
         out.append([t["type"], t["required"], t["actual"], t["target_total"], t["actual_total"], t["status"]])
     out += [[], ["SUMMARY"], ["net_area_m2", summary["net_area"]], ["brief_area_m2", summary["target_area"]]]
     for fl in sorted(summary["per_floor"]):
         out.append(["area_" + fl + "_m2", summary["per_floor"][fl]])
+    if esc:
+        out.append(["rooms_over_travel_limit", len([r for r in room_rows if r.get("escape_status") not in (None, "", "OK")])])
+        known = [r["escape_m"] for r in room_rows if isinstance(r.get("escape_m"), (int, float))]
+        if known:
+            out.append(["longest_escape_m", max(known)])
     return "\n".join(",".join(_csv_cell(c) for c in row) for row in out) + "\n"
 
 
@@ -196,6 +213,17 @@ if "ghenv" in globals():
     room_types, room_names, room_floors = _g.get("room_types"), _g.get("room_names"), _g.get("room_floors")
     unit_scale, brief_path, default_tol = _g.get("unit_scale"), _g.get("brief_path"), _g.get("default_tol")
     export, report_path = _g.get("export"), _g.get("report_path")
+    escape_m, escape_status, walk_s = _g.get("escape_m"), _g.get("escape_status"), _g.get("walk_s")
+
+    def _nth(seq, i):
+        """Item i of an optional list from Scurry (same order as Survey's rooms), or None."""
+        try:
+            v = seq[i] if seq is not None and i < len(seq) else None
+        except Exception:
+            return None
+        if v is None or (isinstance(v, float) and v < 0):
+            return None
+        return v
 
     def _here():
         try:
@@ -241,7 +269,9 @@ if "ghenv" in globals():
                 continue
             data.append({"name": room_names[i] if room_names else "Room %d" % (i + 1),
                          "type": room_types[i] if room_types else "Unassigned",
-                         "floor": fl[i], "area": amp.Area * scale * scale})
+                         "floor": fl[i], "area": amp.Area * scale * scale,
+                         "escape_m": _nth(escape_m, i), "escape_status": _nth(escape_status, i),
+                         "walk_s": _nth(walk_s, i)})
             geo.append((crv, amp.Centroid))
 
         room_rows, type_rows, s = check_rooms(data, brief)

@@ -177,5 +177,26 @@ class MoveWallTest(unittest.TestCase):
         self.assertTrue(all(k.startswith("L01") for k in moves))
 
 
+class ExportTest(unittest.TestCase):
+    def test_csv_includes_escape_columns_when_scurry_is_connected(self):
+        brief, _ = quota.parse_brief(["room_type,count,target_area_m2,tolerance_pct", "Office,2,60,10"])
+        rooms = [{"name": "Office A", "type": "Office", "floor": "L00", "area": 60.0,
+                  "escape_m": 12.5, "escape_status": "OK", "walk_s": 10.4},
+                 {"name": "Office B", "type": "Office", "floor": "L01", "area": 60.0,
+                  "escape_m": 30.1, "escape_status": "TOO FAR", "walk_s": 25.1}]
+        rows, types, summary = quota.check_rooms(rooms, brief)
+        text = quota.report_csv(rows, types, summary)
+        self.assertIn("escape_distance_m,escape_status,walk_time_s", text)
+        self.assertIn("L01,Office B,Office,60.00,60.00,0.00,OK,30.10,TOO FAR,25.10", text)
+        self.assertIn("rooms_over_travel_limit,1", text)
+        self.assertIn("longest_escape_m,30.10", text)
+
+    def test_csv_unchanged_without_scurry(self):
+        brief, _ = quota.parse_brief(["room_type,count,target_area_m2,tolerance_pct", "Office,1,60,10"])
+        rows, types, summary = quota.check_rooms([{"name": "A", "type": "Office", "floor": "L00", "area": 60.0}], brief)
+        text = quota.report_csv(rows, types, summary)
+        self.assertNotIn("escape", text)
+
+
 if __name__ == "__main__":
     unittest.main()

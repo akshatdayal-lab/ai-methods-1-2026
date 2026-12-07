@@ -36,6 +36,9 @@ OUTPUTS
   sign_pts      list of Point3d -> Text Tag 3D with sign_labels
   sign_labels   list of str     "EXIT"
   clock         str             simulation time -> Panel
+  escape_m      list of float   worst walking distance to an exit per room, in metres (-1 = no route) -> Quota
+  escape_status list of str     OK / TOO FAR / NO ROUTE / NO EXIT ON FLOOR per room -> Quota
+  walk_s        list of float   walking time to the exit per room, in seconds (-1 = no route) -> Quota
   log           str
 """
 import heapq
@@ -326,6 +329,7 @@ if "ghenv" in globals():
     door_m = float(door_radius) if door_radius else 0.6
     heatmap, routes, label_pts, labels, colours, report = None, [], [], [], [], []
     people, people_colours, signs, sign_pts, sign_labels, clock = [], [], [], [], [], ""
+    escape_m, escape_status, walk_s = [], [], []
 
     if not rooms or not exits:
         log = "Need rooms and at least one EXIT point. Connect Survey."
@@ -404,6 +408,13 @@ if "ghenv" in globals():
             sign_labels.append("EXIT")
         report = [ln + " | walk %.0f s" % (r["worst"] / speed) if r["worst"] is not None else ln
                   for ln, r in zip(report, res["rooms"])]
+
+        # per room, in Survey's order, for Quota's Excel export
+        for r in res["rooms"]:
+            ok = r["worst"] is not None
+            escape_m.append(round(r["worst"] * scale, 2) if ok else -1.0)
+            escape_status.append(r["status"])
+            walk_s.append(round(r["worst"] / speed, 1) if ok else -1.0)
 
         bad = len([r for r in res["rooms"] if r["status"] != "OK"])
         log = "%d rooms checked, %d fail. Limit %.1f m, grid %.2f m." % (len(res["rooms"]), bad, limit_m, cell_m)
