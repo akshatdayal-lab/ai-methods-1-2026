@@ -221,7 +221,9 @@ if "ghenv" in globals():
     fills, colours, label_pts, labels, room_report, type_report, summary = [], [], [], [], [], [], ""
 
     bp = _find_brief(brief_path)
-    if not bp:
+    if brief_path and not bp:
+        log = "brief_path does not exist: %s" % brief_path
+    elif not bp:
         log = "No brief found. Connect a File Path to brief_path (data/brief.csv)."
     elif not rooms:
         log = "No rooms. Connect Survey, and check the ROOM::<Type> layers."

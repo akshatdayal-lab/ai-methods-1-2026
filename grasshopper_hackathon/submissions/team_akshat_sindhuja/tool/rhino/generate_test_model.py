@@ -1,9 +1,11 @@
+#! python3
 """
 Generate a test office model in Rhino for both tools.
 
 Run in Rhino:  ScriptEditor (Rhino 8) or _RunPythonScript (Rhino 7), then pick this file.
 
-It creates (in metres):
+It creates (sizes in metres, drawn in the document's own units, so a
+millimetre template gets a 30 000 mm building, not a 30 mm one):
   ROOM::<Type>   closed room outlines, object name = room name
   DOOR           points on the walls where you can walk between rooms
   EXIT           points where people leave the floor (external door, stair)
@@ -64,7 +66,12 @@ LAYER_COLOURS = {
 
 
 def build_in_rhino():
+    import Rhino
     import rhinoscriptsyntax as rs
+    import scriptcontext as sc
+
+    # metres -> document units (1.0 in a metre file, 1000.0 in a millimetre file)
+    u = Rhino.RhinoMath.UnitScale(Rhino.UnitSystem.Meters, sc.doc.ModelUnitSystem)
 
     for root in ("ROOM", "DOOR", "EXIT"):
         if rs.IsLayer(root):
@@ -81,22 +88,22 @@ def build_in_rhino():
 
     rs.EnableRedraw(False)
     for floor in office_layout():
-        z = floor["z"]
+        z = floor["z"] * u
         for room in floor["rooms"]:
             layer = "ROOM::" + room["type"]
             if not rs.IsLayer(layer):
                 rs.AddLayer(room["type"], LAYER_COLOURS.get(room["type"], (0, 0, 0)), parent="ROOM")
-            pts = [(x, y, z) for x, y in room["poly"]]
+            pts = [(x * u, y * u, z) for x, y in room["poly"]]
             crv = rs.AddPolyline(pts + [pts[0]])
             rs.ObjectLayer(crv, layer)
             rs.ObjectName(crv, room["name"])
         for x, y in floor["doors"]:
-            rs.ObjectLayer(rs.AddPoint((x, y, z)), "DOOR")
+            rs.ObjectLayer(rs.AddPoint((x * u, y * u, z)), "DOOR")
         for x, y in floor["exits"]:
-            rs.ObjectLayer(rs.AddPoint((x, y, z)), "EXIT")
+            rs.ObjectLayer(rs.AddPoint((x * u, y * u, z)), "EXIT")
     rs.EnableRedraw(True)
     rs.ZoomExtents()
-    print("Test model created: 2 floors, 18 rooms.")
+    print("Test model created: 2 floors, 18 rooms (%s, 1 m = %g units)." % (sc.doc.ModelUnitSystem, u))
 
 
 if __name__ == "__main__":

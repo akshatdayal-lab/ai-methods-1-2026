@@ -71,11 +71,11 @@ def read_model(doc, room_root, door_root, exit_root):
             types.append(rtype)
             names.append(name)
             floors.append(round(crv.GetBoundingBox(True).Min.Z, 3))
-        elif path_l == door_l or path_l == exit_l:
+        elif path_l.split("::")[0] in (door_l, exit_l):  # DOOR, EXIT or their sublayers
             pt = _point_of(obj)
             if pt is None:
                 continue
-            (doors if path_l == door_l else exits).append(pt)
+            (doors if path_l.split("::")[0] == door_l else exits).append(pt)
 
     scale = Rhino.RhinoMath.UnitScale(doc.ModelUnitSystem, Rhino.UnitSystem.Meters)
     notes.insert(0, "%d rooms, %d doors, %d exits, %d floor(s), units: %s" % (

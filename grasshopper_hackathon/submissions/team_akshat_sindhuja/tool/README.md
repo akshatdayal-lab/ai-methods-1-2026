@@ -43,7 +43,15 @@ tool/
 
 Rooms on different floors are told apart by their height (Z). Units can be metres or millimetres: Survey reads the model units.
 
-**Quick start:** run `rhino/generate_test_model.py` in Rhino (Rhino 8: `ScriptEditor`, then open and run the file. Rhino 7: `_RunPythonScript`). It draws the test office above.
+**Quick start:** run `rhino/generate_test_model.py` in Rhino (Rhino 8: `ScriptEditor`, then open and run the file. Rhino 7: `_RunPythonScript`). It draws the test office above, in the document's units (metres or millimetres both work).
+
+From a terminal, with Rhino 8 open (run `ScriptEditor` once in Rhino first if `rhinocode list` shows nothing):
+
+```bash
+# Windows: "C:\Program Files\Rhino 8\System\RhinoCode.exe"   macOS: "/Applications/Rhino 8.app/Contents/Resources/bin/rhinocode"
+rhinocode list
+rhinocode script rhino/generate_test_model.py
+```
 
 ---
 
@@ -92,6 +100,18 @@ Display: **Custom Preview** (Display > Preview) with `fills` → Geometry and `c
 Outputs: `heatmap`, `routes`, `label_pts`, `labels`, `colours`, `report`, `log`.
 
 Display: `heatmap` shows its own colours (use a Shaded viewport). Show `routes` with a Custom Preview in a strong colour, and the labels with Text Tag 3D.
+
+### If something is wrong
+
+| What you see | Fix |
+|---|---|
+| Quota or Scurry runs many times (one result per room) | Set `rooms`, `room_types`, `room_names`, `room_floors`, `doors`, `exits` to **List Access** |
+| `'Guid' object has no attribute ...` | Set the type hint to `Curve` (`rooms`) or `Point3d` (`doors`, `exits`) |
+| Survey says `0 rooms` | Check the layer names (`ROOM::Office`, not `Rooms::Office`) and that the layers are on |
+| Every room is UNDER | Rooms drawn in metres in a millimetre file (or the other way). Check `unit_scale` and the log line `units:` |
+| `brief_path does not exist` | Point the File Path param at `data/brief.csv` |
+| Changes in Rhino do not show | Wire a Timer onto Survey (see above) |
+| Phone Booth `MISSING 4` on the test office | Expected: the test model has no phone booths, so Quota has something to flag |
 
 ---
 

@@ -290,7 +290,8 @@ if "ghenv" in globals():
             report.append(fmt_room(r, scale))
             if r["worst"] is None:
                 continue
-            routes.append(rg.PolylineCurve([rg.Point3d(x, y, z + 2 * lift) for x, y, z in r["route"]]))
+            if len(r["route"]) >= 2:  # a room whose worst point is on an exit has no route
+                routes.append(rg.PolylineCurve([rg.Point3d(x, y, z + 2 * lift) for x, y, z in r["route"]]))
             label_pts.append(rg.Point3d(*r["worst_pt"]))
             labels.append("%s\n%.1f m  %s" % (r["name"], r["worst"] * scale, r["status"]))
         bad = len([r for r in res["rooms"] if r["status"] != "OK"])
